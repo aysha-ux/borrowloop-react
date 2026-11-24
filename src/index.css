@@ -4,3 +4,16 @@ body {
   margin: 0;
   font-family: 'Plus Jakarta Sans', sans-serif;
 }
+@keyframes float {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
