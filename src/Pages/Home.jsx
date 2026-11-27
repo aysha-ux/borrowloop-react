@@ -1,9 +1,12 @@
 import React from 'react'
-
+import Header from '../Components/Header'
+import Footer from '../Components/Footer'
 
 function Home() {
   return (
     <>
+        <Header/>
+
       {/* Hero Section */}
       <section className="grid min-h-[600px] items-center gap-12 px-10 py-20 md:grid-cols-2">
 
@@ -203,6 +206,8 @@ function Home() {
 
         </div>
       </section>
+          <Footer/>
+
     </>
   )
 }

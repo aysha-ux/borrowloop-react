@@ -3,8 +3,7 @@ import React from 'react'
 function ItemDetails() {
   return (
     <div>
-      ItemDetails
-ItemDetails
+      <h1>Item Details</h1>
     </div>
   )
 }

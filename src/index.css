@@ -3,6 +3,8 @@
 body {
   margin: 0;
   font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #1B1025;
+  color: white;
 }
 @keyframes float {
   0%, 100% {

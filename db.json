@@ -1,0 +1,47 @@
+
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "Canon Camera",
+      "category": "Electronics",
+      "owner": "Ananya",
+      "icon": "📷"
+    },
+    {
+      "id": 2,
+      "name": "Acoustic Guitar",
+      "category": "Music",
+      "owner": "Rahul",
+      "icon": "🎸"
+    },
+    {
+      "id": 3,
+      "name": "Laptop",
+      "category": "Electronics",
+      "owner": "Meera",
+      "icon": "💻"
+    },
+    {
+      "id": 4,
+      "name": "Study Books",
+      "category": "Books",
+      "owner": "Arjun",
+      "icon": "📚"
+    },
+    {
+      "id": 5,
+      "name": "Drill Machine",
+      "category": "Tools",
+      "owner": "Neha",
+      "icon": "🛠️"
+    },
+    {
+      "id": 6,
+      "name": "Gaming Console",
+      "category": "Gaming",
+      "owner": "Akhil",
+      "icon": "🎮"
+    }
+  ]
+}
