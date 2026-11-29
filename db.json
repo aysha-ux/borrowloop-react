@@ -1,9 +1,8 @@
-
 {
   "items": [
     {
       "id": 1,
-      "name": "Canon Camera",
+      "name": "Canon Cam",
       "category": "Electronics",
       "owner": "Ananya",
       "icon": "📷"
@@ -42,6 +41,31 @@
       "category": "Gaming",
       "owner": "Akhil",
       "icon": "🎮"
+    }
+  ],
+  "users": [
+    {
+      "name": "AYSHA",
+      "email": "are123@gmail.com",
+      "password": "are111",
+      "id": 1
+    },
+    {
+      "name": "ayra",
+      "email": "ayra@gmal.com",
+      "password": "ayra",
+      "id": 2
+    }
+  ],
+  "requests": [
+    {
+      "itemId": 1,
+      "itemName": "Canon Cam",
+      "owner": "Ananya",
+      "borrowerName": "ram",
+      "borrowerEmail": "ram1@gmail.com",
+      "status": "Returned",
+      "id": 1
     }
   ]
 }

@@ -1,3 +1,6 @@
+import React from 'react'
+import { Link } from 'react-router-dom'
+
 
 function Header() {
   return (
@@ -11,6 +14,11 @@ function Header() {
         <a href="/" className="text-[#B7FF45]">Home</a>
         <a href="/browse" className="hover:text-[#B7FF45]">Browse Items</a>
         <a href="/how-it-works" className="hover:text-[#B7FF45]">How It Works</a>
+        <Link to="/upload">Upload Item</Link>
+<Link to="/requests">Requests</Link>
+<Link to="/profile">My Profile</Link>
+<Link to="/my-requests">My Requests</Link>
+<Link to="/my-items">My Items</Link>
       </div>
 
       <div className="flex gap-3">
