@@ -3,12 +3,19 @@ import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import Header from '../Components/Header'
 import Footer from '../Components/Footer'
+import { useNavigate } from 'react-router-dom'
 
 function MyUploadedItems() {
   const [items, setItems] = useState([])
+  const navigate = useNavigate()
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem('loggedInUser'))
+
+    if (!user) {
+  navigate('/login', { replace: true })
+  return
+}
 
     if (user) {
       axios.get(`http://localhost:5000/items?ownerEmail=${user.email}`)

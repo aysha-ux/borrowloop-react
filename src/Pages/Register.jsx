@@ -2,25 +2,41 @@
 import React from 'react'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 function Register() {
   const navigate = useNavigate()
 
-  const handleRegister = async (e) => {
-    e.preventDefault()
+  
+const handleRegister = async (e) => {
+  e.preventDefault()
 
-    const formData = new FormData(e.target)
-    const newUser = Object.fromEntries(formData.entries())
+  const formData = new FormData(e.target)
+  const newUser = Object.fromEntries(formData.entries())
 
-    try {
-      await axios.post('http://localhost:5000/users', newUser)
-      alert('Registration successful!')
-      navigate('/browse')
-    } catch (error) {
-      console.log(error)
-      alert('Registration failed!')
+  try {
+    // Check whether email already exists
+    const response = await axios.get(
+      `http://localhost:5000/users?email=${encodeURIComponent(newUser.email)}`
+    )
+
+    if (response.data.length > 0) {
+      alert('This email is already registered!')
+      return
     }
+
+    // Register new user
+    await axios.post('http://localhost:5000/users', newUser)
+
+    alert('Registration successful!')
+    navigate('/login')
+
+  } catch (error) {
+    console.log(error)
+    alert('Registration failed!')
   }
+}
+
 
   return (
     <div className="min-h-screen bg-[#1B1025] px-5 py-16 text-white">
@@ -59,6 +75,15 @@ function Register() {
           >
             Register
           </button>
+          <p className="mt-6 text-center text-gray-400">
+  Already have an account?{' '}
+  <Link
+    to="/login"
+    className="font-semibold text-[#B7FF45] hover:underline"
+  >
+    Login
+  </Link>
+</p>
         </form>
       </div>
     </div>

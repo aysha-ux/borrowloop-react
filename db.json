@@ -5,42 +5,68 @@
       "name": "Canon Cam",
       "category": "Electronics",
       "owner": "Ananya",
-      "icon": "📷"
+      "icon": "📷",
+      "availability": "Available"
     },
     {
       "id": 2,
       "name": "Acoustic Guitar",
       "category": "Music",
       "owner": "Rahul",
-      "icon": "🎸"
+      "icon": "🎸",
+      "availability": "Available"
     },
     {
       "id": 3,
       "name": "Laptop",
       "category": "Electronics",
       "owner": "Meera",
-      "icon": "💻"
+      "icon": "💻",
+      "availability": "Available"
     },
     {
       "id": 4,
       "name": "Study Books",
       "category": "Books",
       "owner": "Arjun",
-      "icon": "📚"
+      "icon": "📚",
+      "availability": "Available"
     },
     {
       "id": 5,
       "name": "Drill Machine",
       "category": "Tools",
       "owner": "Neha",
-      "icon": "🛠️"
+      "icon": "🛠️",
+      "availability": "Available"
     },
     {
       "id": 6,
       "name": "Gaming Console",
       "category": "Gaming",
       "owner": "Akhil",
-      "icon": "🎮"
+      "icon": "🎮",
+      "availability": "Available"
+    },
+    {
+      "name": "Wireless Headphones",
+      "category": "Electronics",
+      "owner": "Ananya",
+      "icon": "🎧",
+      "description": "Good quality wireless headphones for daily use",
+      "availability": "Available",
+      "ownerEmail": "ananya@gmail.com",
+      "id": 7
+    },
+    {
+      "name": "maths textbook",
+      "category": "Books",
+      "owner": "jyothi",
+      "icon": "📕",
+      "description": "maths s1 textbook",
+      "availability": "Not Available",
+      "ownerEmail": "jyo@gmail.com",
+      "id": 8
     }
   ],
   "users": [
@@ -55,6 +81,30 @@
       "email": "ayra@gmal.com",
       "password": "ayra",
       "id": 2
+    },
+    {
+      "name": "Ananya",
+      "email": "ananya@gmail.com",
+      "password": "ananya123",
+      "id": 3
+    },
+    {
+      "name": "Rahul",
+      "email": "rahul@gmail.com",
+      "password": "rahul123",
+      "id": 4
+    },
+    {
+      "name": "Sara John",
+      "email": "sara@gmail.com",
+      "password": "sara123",
+      "id": 5
+    },
+    {
+      "name": "Jyothi",
+      "email": "jyo@gmail.com",
+      "password": "jyo123",
+      "id": 6
     }
   ],
   "requests": [
@@ -66,6 +116,73 @@
       "borrowerEmail": "ram1@gmail.com",
       "status": "Returned",
       "id": 1
+    },
+    {
+      "itemId": 7,
+      "itemName": "Wireless Headphones",
+      "owner": "Ananya",
+      "ownerEmail": "ananya@gmail.com",
+      "borrowerName": "Rahul",
+      "borrowerEmail": "rahul@gmail.com",
+      "status": "Returned",
+      "id": 2
+    },
+    {
+      "itemId": 7,
+      "itemName": "Wireless Headphones",
+      "owner": "Ananya",
+      "ownerEmail": "ananya@gmail.com",
+      "borrowerName": "rahul",
+      "borrowerEmail": "rahul@gmail.com",
+      "status": "Returned",
+      "id": 3
+    },
+    {
+      "itemId": 7,
+      "itemName": "Wireless Headphones",
+      "owner": "Ananya",
+      "ownerEmail": "ananya@gmail.com",
+      "borrowerName": "rahul",
+      "borrowerEmail": "rahul@gmail.com",
+      "status": "Rejected",
+      "id": 4
+    },
+    {
+      "itemId": 3,
+      "itemName": "Laptop",
+      "owner": "Meera",
+      "borrowerName": "ananya",
+      "borrowerEmail": "ananya@gmail.com",
+      "status": "Pending",
+      "id": 5
+    },
+    {
+      "itemId": 4,
+      "itemName": "Study Books",
+      "owner": "Arjun",
+      "borrowerName": "Ananya",
+      "borrowerEmail": "ananya@gmail.com",
+      "status": "Pending",
+      "id": 6
+    },
+    {
+      "itemId": 1,
+      "itemName": "Canon Cam",
+      "owner": "Ananya",
+      "borrowerName": "Ananya",
+      "borrowerEmail": "ananya@gmail.com",
+      "status": "Pending",
+      "id": 7
+    },
+    {
+      "itemId": 8,
+      "itemName": "maths textbook",
+      "owner": "jyothi",
+      "ownerEmail": "jyo@gmail.com",
+      "borrowerName": "Sara John",
+      "borrowerEmail": "sara@gmail.com",
+      "status": "Approved",
+      "id": 8
     }
   ]
 }

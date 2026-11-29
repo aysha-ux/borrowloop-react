@@ -18,6 +18,11 @@ const handleLogout = () => {
 
  useEffect(() => {
   const savedUser = JSON.parse(localStorage.getItem('loggedInUser'))
+  
+if (!savedUser) {
+  navigate('/login', { replace: true })
+  return
+}
 
   setUser(savedUser)
 

@@ -3,31 +3,63 @@ import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import Header from '../Components/Header'
 import Footer from '../Components/Footer'
+import { useNavigate } from 'react-router-dom'
 
 function Requests() {
   const [requests, setRequests] = useState([])
+  const [currentUser, setCurrentUser] = useState(null)
+  const navigate = useNavigate()
 
-  useEffect(() => {
-    axios.get('http://localhost:5000/requests')
-      .then((response) => setRequests(response.data))
-      .catch((error) => console.log(error))
-  }, [])
+useEffect(() => {
+  const user = JSON.parse(localStorage.getItem('loggedInUser'))
+  setCurrentUser(user)
+  if (!user) {
+  navigate('/login', { replace: true })
+  return
+}
 
-  const updateStatus = async (id, status) => {
-    try {
-      const response = await axios.patch(
-        `http://localhost:5000/requests/${id}`,
-        { status }
+  axios.get('http://localhost:5000/requests')
+    .then((response) => setRequests(response.data))
+    .catch((error) => console.log(error))
+}, [])
+
+ const updateStatus = async (id, status) => {
+  try {
+    const request = requests.find((r) => r.id === id)
+
+    const response = await axios.patch(
+      `http://localhost:5000/requests/${id}`,
+      { status }
+    )
+
+    if (status === 'Approved') {
+      await axios.patch(
+        `http://localhost:5000/items/${request.itemId}`,
+        { availability: 'Not Available' }
       )
-
-      setRequests(requests.map((request) =>
-        request.id === id ? response.data : request
-      ))
-    } catch (error) {
-      console.log(error)
-      alert('Could not update request')
     }
+
+    if (status === 'Returned') {
+      await axios.patch(
+        `http://localhost:5000/items/${request.itemId}`,
+        { availability: 'Available' }
+      )
+    }
+
+    setRequests(requests.map((r) =>
+      r.id === id ? response.data : r
+    ))
+
+    alert(`Request ${status}!`)
+  } catch (error) {
+    console.log(error)
+    alert('Something went wrong!')
   }
+}
+
+  const myRequests = requests.filter(
+  (request) => request.ownerEmail === currentUser?.email
+)
 
   return (
     <>
@@ -39,11 +71,11 @@ function Requests() {
           </h1>
     
           <div className="mx-auto max-w-3xl space-y-5">
-            {requests.length === 0 ? (
+            {myRequests.length === 0 ? (
               <p className="text-center text-gray-400">No requests yet.</p>
             ) : (
-              requests.map((request) => (
-                <div key={request.id} className="rounded-2xl bg-[#25202D] p-6">
+myRequests.map((request) => (
+                  <div key={request.id} className="rounded-2xl bg-[#25202D] p-6">
                   <h2 className="text-xl font-bold">{request.itemName}</h2>
                   <p className="mt-2 text-gray-400">
                     Requested by: {request.borrowerName}

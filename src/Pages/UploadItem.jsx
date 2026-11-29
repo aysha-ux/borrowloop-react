@@ -1,12 +1,30 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import axios from 'axios'
 import Header from '../Components/Header'
 import Footer from '../Components/Footer'
+import { useNavigate } from 'react-router-dom'
 
 function UploadItem() {
+ 
+  const navigate = useNavigate()
+
+useEffect(() => {
+  const user = JSON.parse(localStorage.getItem('loggedInUser'))
+
+  if (!user) {
+    navigate('/login', { replace: true })
+  }
+}, [navigate])
 
     const handleSubmit = async (e) => {
   e.preventDefault()
+
+  const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'))
+
+if (!loggedInUser) {
+  alert('Please login to upload an item!')
+  return
+}
 
   const formData = new FormData(e.target)
 

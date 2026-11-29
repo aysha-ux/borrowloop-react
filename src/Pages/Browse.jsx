@@ -1,14 +1,18 @@
 
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate,useSearchParams  } from 'react-router-dom'
 import Footer from '../Components/Footer'
 import Header from '../Components/Header'
+
 
 function Browse() {
 
   const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('All')
+  const [searchParams] = useSearchParams()
+const [category, setCategory] = useState(
+  searchParams.get('category') || 'All'
+)
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
@@ -152,18 +156,8 @@ function Browse() {
                   View Details
                 </button>
                 <div className='flex justify-center gap-2'>
-                  <button
-                    onClick={() => handleEdit(item)}
-                    className="mt-4 rounded-full border border-[#B7FF45] p-3 text-[#B7FF45] hover:bg-[#B7FF45] hover:text-[#1B1025]"
-                  >
-                    Edit Item
-                  </button>
-                  <button
-                    onClick={() => handleDelete(item.id)}
-                    className="mt-4 rounded-full border border-red-500 p-3 text-red-400 hover:bg-red-500 hover:text-white"
-                  >
-                    Delete Item
-                  </button>
+                 
+                 
                 </div>
               </div>
             </div>
