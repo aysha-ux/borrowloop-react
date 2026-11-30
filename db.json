@@ -77,69 +77,77 @@
       "availability": "Available",
       "ownerEmail": "rahul@gmail.com",
       "id": 9
+    },
+    {
+      "id": 10,
+      "name": "Bluetooth Speaker",
+      "category": "Electronics",
+      "owner": "Sara John",
+      "ownerEmail": "sara@gmail.com",
+      "icon": "🔊",
+      "description": "Portable Bluetooth speaker with good sound quality",
+      "availability": "Available"
+    },
+    {
+      "id": 11,
+      "name": "Badminton Racket",
+      "category": "Sports",
+      "owner": "Haya",
+      "ownerEmail": "haya@gmail.com",
+      "icon": "🏸",
+      "description": "Good condition badminton racket",
+      "availability": "Available"
+    },
+    {
+      "id": 12,
+      "name": "Tripod Stand",
+      "category": "Electronics",
+      "owner": "Sara John",
+      "ownerEmail": "sara@gmail.com",
+      "icon": "📸",
+      "description": "Adjustable tripod for photography",
+      "availability": "Available"
+    },
+    {
+      "id": 13,
+      "name": "Scientific Calculator",
+      "category": "Study",
+      "owner": "Haya",
+      "ownerEmail": "haya@gmail.com",
+      "icon": "🧮",
+      "description": "Scientific calculator for engineering students",
+      "availability": "Available"
+    },
+    {
+      "id": 14,
+      "name": "Camping Tent",
+      "category": "Outdoor",
+      "owner": "Ananya",
+      "ownerEmail": "ananya@gmail.com",
+      "icon": "⛺",
+      "description": "Two-person camping tent",
+      "availability": "Available"
+    },
+    {
+      "id": 15,
+      "name": "Wireless Mouse",
+      "category": "Electronics",
+      "owner": "Rahul",
+      "ownerEmail": "rahul@gmail.com",
+      "icon": "🖱️",
+      "description": "Wireless mouse in excellent condition",
+      "availability": "Available"
+    },
+    {
+      "name": "m m",
+      "category": "Gaming",
+      "owner": "haya",
+      "icon": "📕",
+      "description": "m,nbn ",
+      "availability": "Available",
+      "ownerEmail": "rahul@gmail.com",
+      "id": 16
     }
-,
-{
-  "id": 10,
-  "name": "Bluetooth Speaker",
-  "category": "Electronics",
-  "owner": "Sara John",
-  "ownerEmail": "sara@gmail.com",
-  "icon": "🔊",
-  "description": "Portable Bluetooth speaker with good sound quality",
-  "availability": "Available"
-},
-{
-  "id": 11,
-  "name": "Badminton Racket",
-  "category": "Sports",
-  "owner": "Haya",
-  "ownerEmail": "haya@gmail.com",
-  "icon": "🏸",
-  "description": "Good condition badminton racket",
-  "availability": "Available"
-},
-{
-  "id": 12,
-  "name": "Tripod Stand",
-  "category": "Electronics",
-  "owner": "Sara John",
-  "ownerEmail": "sara@gmail.com",
-  "icon": "📸",
-  "description": "Adjustable tripod for photography",
-  "availability": "Available"
-},
-{
-  "id": 13,
-  "name": "Scientific Calculator",
-  "category": "Study",
-  "owner": "Haya",
-  "ownerEmail": "haya@gmail.com",
-  "icon": "🧮",
-  "description": "Scientific calculator for engineering students",
-  "availability": "Available"
-},
-{
-  "id": 14,
-  "name": "Camping Tent",
-  "category": "Outdoor",
-  "owner": "Ananya",
-  "ownerEmail": "ananya@gmail.com",
-  "icon": "⛺",
-  "description": "Two-person camping tent",
-  "availability": "Available"
-},
-{
-  "id": 15,
-  "name": "Wireless Mouse",
-  "category": "Electronics",
-  "owner": "Rahul",
-  "ownerEmail": "rahul@gmail.com",
-  "icon": "🖱️",
-  "description": "Wireless mouse in excellent condition",
-  "availability": "Not Available"
-}
-
   ],
   "users": [
     {
@@ -189,21 +197,19 @@
       "email": "haya@gmail.com",
       "password": "haya123",
       "id": 8
+    },
+    {
+      "id": 9,
+      "name": "Haya",
+      "email": "haya.demo@gmail.com",
+      "password": "haya123"
+    },
+    {
+      "id": 10,
+      "name": "Kevin",
+      "email": "kevin.demo@gmail.com",
+      "password": "kevin123"
     }
-,
-{
-  "id": 9,
-  "name": "Haya",
-  "email": "haya.demo@gmail.com",
-  "password": "haya123"
-},
-{
-  "id": 10,
-  "name": "Kevin",
-  "email": "kevin.demo@gmail.com",
-  "password": "kevin123"
-}
-
   ],
   "requests": [
     {
@@ -300,48 +306,441 @@
       "borrowerEmail": "rahul@gmail.com",
       "status": "Approved",
       "id": 10
+    },
+    {
+      "id": 11,
+      "itemId": 10,
+      "itemName": "Bluetooth Speaker",
+      "owner": "Sara John",
+      "ownerEmail": "sara@gmail.com",
+      "borrowerName": "Haya",
+      "borrowerEmail": "haya.demo@gmail.com",
+      "status": "Pending"
+    },
+    {
+      "id": 12,
+      "itemId": 11,
+      "itemName": "Badminton Racket",
+      "owner": "Haya",
+      "ownerEmail": "haya@gmail.com",
+      "borrowerName": "Kevin",
+      "borrowerEmail": "kevin.demo@gmail.com",
+      "status": "Rejected"
+    },
+    {
+      "id": 13,
+      "itemId": 14,
+      "itemName": "Camping Tent",
+      "owner": "Ananya",
+      "ownerEmail": "ananya@gmail.com",
+      "borrowerName": "Kevin",
+      "borrowerEmail": "kevin.demo@gmail.com",
+      "status": "Returned"
+    },
+    {
+      "id": 14,
+      "itemId": 15,
+      "itemName": "Wireless Mouse",
+      "owner": "Rahul",
+      "ownerEmail": "rahul@gmail.com",
+      "borrowerName": "Haya",
+      "borrowerEmail": "haya.demo@gmail.com",
+      "status": "Returned"
+    },
+    {
+      "itemId": 9,
+      "itemName": "hammer",
+      "owner": "rahul",
+      "ownerEmail": "rahul@gmail.com",
+      "borrowerName": "Haya",
+      "borrowerEmail": "haya@gmail.com",
+      "status": "Returned",
+      "id": 15
+    },
+    {
+      "itemId": 2,
+      "itemName": "Acoustic Guitar",
+      "owner": "Rahul",
+      "borrowerName": "Haya",
+      "borrowerEmail": "haya@gmail.com",
+      "status": "Pending",
+      "id": 16
+    },
+    {
+      "itemId": 1,
+      "itemName": "Canon Cam",
+      "owner": "Ananya",
+      "borrowerName": "Haya",
+      "borrowerEmail": "haya@gmail.com",
+      "status": "Pending",
+      "id": 17
+    },
+    {
+      "itemId": 3,
+      "itemName": "Laptop",
+      "owner": "Meera",
+      "borrowerName": "Haya",
+      "borrowerEmail": "haya@gmail.com",
+      "status": "Pending",
+      "id": 18
+    },
+    {
+      "itemId": 4,
+      "itemName": "Study Books",
+      "owner": "Arjun",
+      "borrowerName": "Haya",
+      "borrowerEmail": "haya@gmail.com",
+      "status": "Pending",
+      "id": 19
+    },
+    {
+      "itemId": 11,
+      "itemName": "Badminton Racket",
+      "owner": "Haya",
+      "ownerEmail": "haya@gmail.com",
+      "borrowerName": "Rahul",
+      "borrowerEmail": "rahul@gmail.com",
+      "status": "Returned",
+      "id": 20
+    },
+    {
+      "itemId": 15,
+      "itemName": "Wireless Mouse",
+      "owner": "Rahul",
+      "ownerEmail": "rahul@gmail.com",
+      "borrowerName": "Haya",
+      "borrowerEmail": "haya@gmail.com",
+      "status": "Returned",
+      "id": 21
+    },
+    {
+      "itemId": 13,
+      "itemName": "Scientific Calculator",
+      "owner": "Haya",
+      "ownerEmail": "haya@gmail.com",
+      "borrowerName": "Rahul",
+      "borrowerEmail": "rahul@gmail.com",
+      "status": "Rejected",
+      "id": 22
+    },
+    {
+      "itemId": 2,
+      "itemName": "Acoustic Guitar",
+      "owner": "Rahul",
+      "borrowerName": "Rahul",
+      "borrowerEmail": "rahul@gmail.com",
+      "status": "Pending",
+      "id": 23
     }
-,
-{
-  "id": 11,
-  "itemId": 10,
-  "itemName": "Bluetooth Speaker",
-  "owner": "Sara John",
-  "ownerEmail": "sara@gmail.com",
-  "borrowerName": "Haya",
-  "borrowerEmail": "haya.demo@gmail.com",
-  "status": "Pending"
-},
-{
-  "id": 12,
-  "itemId": 11,
-  "itemName": "Badminton Racket",
-  "owner": "Haya",
-  "ownerEmail": "haya@gmail.com",
-  "borrowerName": "Kevin",
-  "borrowerEmail": "kevin.demo@gmail.com",
-  "status": "Rejected"
-},
-{
-  "id": 13,
-  "itemId": 14,
-  "itemName": "Camping Tent",
-  "owner": "Ananya",
-  "ownerEmail": "ananya@gmail.com",
-  "borrowerName": "Kevin",
-  "borrowerEmail": "kevin.demo@gmail.com",
-  "status": "Returned"
-},
-{
-  "id": 14,
-  "itemId": 15,
-  "itemName": "Wireless Mouse",
-  "owner": "Rahul",
-  "ownerEmail": "rahul@gmail.com",
-  "borrowerName": "Haya",
-  "borrowerEmail": "haya.demo@gmail.com",
-  "status": "Approved"
-}
-
+  ],
+  "activities": [
+    {
+      "action": "REQUEST",
+      "itemName": "hammer",
+      "actorName": "Haya",
+      "actorEmail": "haya@gmail.com",
+      "requestId": 15,
+      "createdAt": "2026-11-30T16:27:16.167Z",
+      "userEmail": "haya@gmail.com",
+      "message": "You requested to borrow hammer",
+      "id": 1,
+      "isRead": true
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "hammer",
+      "actorName": "Haya",
+      "actorEmail": "haya@gmail.com",
+      "requestId": 15,
+      "createdAt": "2026-11-30T16:27:16.167Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "Haya requested to borrow hammer",
+      "id": 2,
+      "isRead": true
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "hammer",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 15,
+      "createdAt": "2026-11-30T16:28:40.732Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You approved Haya's request for hammer",
+      "id": 3,
+      "isRead": true
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "hammer",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 15,
+      "createdAt": "2026-11-30T16:28:40.732Z",
+      "userEmail": "haya@gmail.com",
+      "message": "Your request for hammer was approved",
+      "id": 4,
+      "isRead": true
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "Wireless Mouse",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 14,
+      "createdAt": "2026-11-30T16:28:44.492Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "Wireless Mouse was marked as returned",
+      "id": 5,
+      "isRead": true
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "Wireless Mouse",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 14,
+      "createdAt": "2026-11-30T16:28:44.492Z",
+      "userEmail": "haya.demo@gmail.com",
+      "message": "Wireless Mouse was marked as returned by its owner",
+      "id": 6
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Acoustic Guitar",
+      "actorName": "Haya",
+      "actorEmail": "haya@gmail.com",
+      "requestId": 16,
+      "createdAt": "2026-11-30T16:39:21.296Z",
+      "userEmail": "haya@gmail.com",
+      "message": "You requested to borrow Acoustic Guitar",
+      "id": 7,
+      "isRead": true
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Canon Cam",
+      "actorName": "Haya",
+      "actorEmail": "haya@gmail.com",
+      "requestId": 17,
+      "createdAt": "2026-11-30T16:39:37.245Z",
+      "userEmail": "haya@gmail.com",
+      "message": "You requested to borrow Canon Cam",
+      "id": 8,
+      "isRead": true
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Laptop",
+      "actorName": "Haya",
+      "actorEmail": "haya@gmail.com",
+      "requestId": 18,
+      "createdAt": "2026-11-30T16:39:58.970Z",
+      "userEmail": "haya@gmail.com",
+      "message": "You requested to borrow Laptop",
+      "id": 9,
+      "isRead": true
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Study Books",
+      "actorName": "Haya",
+      "actorEmail": "haya@gmail.com",
+      "requestId": 19,
+      "createdAt": "2026-11-30T16:40:06.486Z",
+      "userEmail": "haya@gmail.com",
+      "message": "You requested to borrow Study Books",
+      "id": 10,
+      "isRead": true
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Badminton Racket",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 20,
+      "createdAt": "2026-11-30T16:49:34.419Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You requested to borrow Badminton Racket",
+      "id": 11,
+      "isRead": true
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "Badminton Racket",
+      "actorName": "Haya",
+      "actorEmail": "haya@gmail.com",
+      "requestId": 20,
+      "createdAt": "2026-11-30T16:50:15.479Z",
+      "userEmail": "haya@gmail.com",
+      "message": "You approved Rahul's request for Badminton Racket",
+      "id": 12,
+      "isRead": true
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "Badminton Racket",
+      "actorName": "Haya",
+      "actorEmail": "haya@gmail.com",
+      "requestId": 20,
+      "createdAt": "2026-11-30T16:50:15.479Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "Your request for Badminton Racket was approved",
+      "id": 13,
+      "isRead": true
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Wireless Mouse",
+      "actorName": "Haya",
+      "actorEmail": "haya@gmail.com",
+      "requestId": 21,
+      "createdAt": "2026-11-30T16:55:15.136Z",
+      "userEmail": "haya@gmail.com",
+      "message": "You requested to borrow Wireless Mouse",
+      "id": 14,
+      "isRead": true
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Wireless Mouse",
+      "actorName": "Haya",
+      "actorEmail": "haya@gmail.com",
+      "requestId": 21,
+      "createdAt": "2026-11-30T16:55:15.136Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "Haya requested to borrow Wireless Mouse",
+      "id": 15,
+      "isRead": true
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "hammer",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 15,
+      "createdAt": "2026-11-30T16:56:33.791Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You marked hammer as returned",
+      "isRead": true,
+      "id": 16
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "hammer",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 15,
+      "createdAt": "2026-11-30T16:56:33.791Z",
+      "userEmail": "haya@gmail.com",
+      "message": "hammer has been marked as returned",
+      "isRead": false,
+      "id": 17
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "Wireless Mouse",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 21,
+      "createdAt": "2026-11-30T16:56:36.854Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You marked Wireless Mouse as returned",
+      "isRead": true,
+      "id": 18
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "Wireless Mouse",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 21,
+      "createdAt": "2026-11-30T16:56:36.854Z",
+      "userEmail": "haya@gmail.com",
+      "message": "Wireless Mouse has been marked as returned",
+      "isRead": false,
+      "id": 19
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Scientific Calculator",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 22,
+      "createdAt": "2026-11-30T16:57:56.251Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You requested to borrow Scientific Calculator",
+      "isRead": true,
+      "id": 20
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Scientific Calculator",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 22,
+      "createdAt": "2026-11-30T16:57:56.251Z",
+      "userEmail": "haya@gmail.com",
+      "message": "Rahul requested to borrow Scientific Calculator",
+      "isRead": false,
+      "id": 21
+    },
+    {
+      "action": "REJECTED",
+      "itemName": "Scientific Calculator",
+      "actorName": "Haya",
+      "actorEmail": "haya@gmail.com",
+      "requestId": 22,
+      "createdAt": "2026-11-30T16:58:31.325Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "Your request for Scientific Calculator was rejected by Haya",
+      "isRead": true,
+      "id": 22
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "Badminton Racket",
+      "actorName": "Haya",
+      "actorEmail": "haya@gmail.com",
+      "requestId": 20,
+      "createdAt": "2026-11-30T16:58:44.649Z",
+      "userEmail": "haya@gmail.com",
+      "message": "You marked Badminton Racket as returned",
+      "isRead": false,
+      "id": 23
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "Badminton Racket",
+      "actorName": "Haya",
+      "actorEmail": "haya@gmail.com",
+      "requestId": 20,
+      "createdAt": "2026-11-30T16:58:44.649Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "Badminton Racket has been marked as returned",
+      "isRead": true,
+      "id": 24
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Acoustic Guitar",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 23,
+      "createdAt": "2026-11-30T17:00:12.039Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You requested to borrow Acoustic Guitar",
+      "isRead": true,
+      "id": 25
+    },
+    {
+      "userEmail": "rahul@gmail.com",
+      "actorName": "Rahul",
+      "action": "UPLOAD",
+      "itemName": "m m",
+      "message": "You uploaded m m",
+      "createdAt": "2026-11-30T17:00:32.942Z",
+      "id": 26
+    }
   ]
 }

@@ -1,15 +1,15 @@
-
 import React, { useEffect } from 'react'
 import Header from '../Components/Header'
 import Footer from '../Components/Footer'
 import { useNavigate } from 'react-router-dom'
-import { addItemApi } from '../services/apiService'
+import {
+  addItemApi,
+  addActivityApi
+} from '../services/apiService'
 
 function UploadItem() {
-
   const navigate = useNavigate()
 
-  // Check login
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem('loggedInUser'))
 
@@ -18,7 +18,6 @@ function UploadItem() {
     }
   }, [navigate])
 
-  // Upload item
   const handleSubmit = async (e) => {
     e.preventDefault()
 
@@ -39,6 +38,20 @@ function UploadItem() {
 
     try {
       await addItemApi(newItem)
+
+      // Save upload activity
+      try {
+        await addActivityApi({
+          userEmail: loggedInUser.email,
+          actorName: loggedInUser.name,
+          action: 'UPLOAD',
+          itemName: newItem.name,
+          message: `You uploaded ${newItem.name}`,
+          createdAt: new Date().toISOString()
+        })
+      } catch (activityError) {
+        console.log('Activity could not be saved:', activityError)
+      }
 
       alert('Item uploaded successfully!')
       e.target.reset()

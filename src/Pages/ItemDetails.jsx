@@ -6,16 +6,15 @@ import Footer from '../Components/Footer'
 import {
   getItemByIdApi,
   getRequestsByBorrowerApi,
-  addRequestApi
+  addRequestApi,
+  addActivityApi
 } from '../services/apiService'
 
 function ItemDetails() {
-
   const { id } = useParams()
   const [item, setItem] = useState(null)
   const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'))
 
-  // Fetch item details
   useEffect(() => {
     const fetchItem = async () => {
       try {
@@ -33,7 +32,6 @@ function ItemDetails() {
     return <h2 className="text-center text-white">Loading...</h2>
   }
 
-  // Send borrow request
   const handleRequest = async (e) => {
     e.preventDefault()
 
@@ -41,7 +39,7 @@ function ItemDetails() {
       const response = await getRequestsByBorrowerApi(loggedInUser.email)
 
       const existingRequest = response.data.find(
-        (request) =>
+        request =>
           String(request.itemId) === String(item.id) &&
           (request.status === 'Pending' || request.status === 'Approved')
       )
@@ -51,7 +49,7 @@ function ItemDetails() {
         return
       }
 
-      await addRequestApi({
+      const requestResponse = await addRequestApi({
         itemId: item.id,
         itemName: item.name,
         owner: item.owner,
@@ -61,8 +59,42 @@ function ItemDetails() {
         status: 'Pending'
       })
 
-      alert('Borrow request sent!')
+      // Save activity for Dashboard
+      const activityData = {
+        action: 'REQUEST',
+        itemName: item.name,
+        actorName: loggedInUser.name,
+        actorEmail: loggedInUser.email,
+        requestId: requestResponse.data.id,
+        createdAt: new Date().toISOString()
+      }
 
+      const activities = [
+        {
+          ...activityData,
+          userEmail: loggedInUser.email,
+          message: `You requested to borrow ${item.name}`
+        }
+      ]
+
+      // Save activity for item owner
+      if (item.ownerEmail) {
+        activities.push({
+          ...activityData,
+          userEmail: item.ownerEmail,
+          message: `${loggedInUser.name} requested to borrow ${item.name}`
+        })
+      }
+
+      try {
+        await Promise.all(
+          activities.map(activity => addActivityApi(activity))
+        )
+      } catch (activityError) {
+        console.log('Activity could not be saved:', activityError)
+      }
+
+      alert('Borrow request sent!')
     } catch (error) {
       console.log(error)
       alert('Request failed!')
@@ -129,7 +161,6 @@ function ItemDetails() {
 
           </form>
         )}
-
       </div>
 
       <Footer />

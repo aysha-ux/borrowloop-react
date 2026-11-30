@@ -20,6 +20,7 @@ export const deleteItemApi = (id) =>
 
 
 // USERS
+
 export const getUserByEmailApi = (email) =>
   axiosService('GET', `/users?email=${encodeURIComponent(email)}`)
 
@@ -49,3 +50,12 @@ export const updateRequestApi = (id, requestData) =>
 
 export const deleteRequestApi = (id) =>
   axiosService('DELETE', `/requests/${id}`)
+
+
+// ACTIVITIES - Used by Dashboard Recent Activity Feed
+
+export const getActivitiesByUserApi = (email) =>
+  axiosService('GET', `/activities?userEmail=${encodeURIComponent(email)}`)
+
+export const addActivityApi = (activityData) =>
+  axiosService('POST', '/activities', activityData)

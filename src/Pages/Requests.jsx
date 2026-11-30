@@ -6,8 +6,11 @@ import { useNavigate } from 'react-router-dom'
 import {
   getRequestsByOwnerApi,
   updateRequestApi,
-  updateItemApi
+  updateItemApi,
+  addActivityApi,
+  getAllRequestsApi
 } from '../services/apiService'
+
 
 function Requests() {
   const [requests, setRequests] = useState([])
@@ -26,8 +29,14 @@ function Requests() {
       }
 
       try {
-        const response = await getRequestsByOwnerApi(user.email)
-        setRequests(response.data)
+        const response = await getAllRequestsApi()
+
+const myRequests = response.data.filter(request =>
+  request.ownerEmail === user.email ||
+  (!request.ownerEmail && request.owner === user.name)
+)
+
+setRequests(myRequests)
       } catch (error) {
         console.log(error)
       }
@@ -38,12 +47,14 @@ function Requests() {
 
   const updateStatus = async (id, status) => {
     try {
-      const request = requests.find((r) => r.id === id)
+      const request = requests.find(r => r.id === id)
 
-      if (!request) return
+      if (!request || !currentUser) return
 
+      // Update request status
       const response = await updateRequestApi(id, { status })
 
+      // Update item availability
       if (status === 'Approved') {
         await updateItemApi(request.itemId, {
           availability: 'Not Available'
@@ -56,13 +67,64 @@ function Requests() {
         })
       }
 
-      setRequests((prevRequests) =>
-        prevRequests.map((r) =>
+      setRequests(prevRequests =>
+        prevRequests.map(r =>
           r.id === id ? response.data : r
         )
       )
 
+      // Create activity records for both users
+      const messages = {
+        Approved: {
+          owner: `You approved ${request.borrowerName}'s request for ${request.itemName}`,
+          borrower: `Your request for ${request.itemName} was approved by ${currentUser.name}`
+        },
+        Rejected: {
+          owner: `You rejected ${request.borrowerName}'s request for ${request.itemName}`,
+          borrower: `Your request for ${request.itemName} was rejected by ${currentUser.name}`
+        },
+        Returned: {
+          owner: `You marked ${request.itemName} as returned`,
+          borrower: `${request.itemName} has been marked as returned`
+        }
+      }
+
+      const activityData = {
+        action: status.toUpperCase(),
+        itemName: request.itemName,
+        actorName: currentUser.name,
+        actorEmail: currentUser.email,
+        requestId: request.id,
+        createdAt: new Date().toISOString()
+      }
+
+      const activities = [
+        {
+          ...activityData,
+          userEmail: currentUser.email,
+          message: messages[status].owner
+        }
+      ]
+
+      if (request.borrowerEmail) {
+        activities.push({
+          ...activityData,
+          userEmail: request.borrowerEmail,
+          message: messages[status].borrower
+        })
+      }
+
+      // Save activities for Dashboard
+      try {
+        await Promise.all(
+          activities.map(activity => addActivityApi(activity))
+        )
+      } catch (activityError) {
+        console.log('Activity could not be saved:', activityError)
+      }
+
       alert(`Request ${status}!`)
+
     } catch (error) {
       console.log(error)
       alert('Something went wrong!')
@@ -84,7 +146,7 @@ function Requests() {
               No requests yet.
             </p>
           ) : (
-            requests.map((request) => (
+            requests.map(request => (
               <div
                 key={request.id}
                 className="rounded-2xl bg-[#25202D] p-6"
@@ -120,18 +182,14 @@ function Requests() {
                 {request.status === 'Pending' && (
                   <div className="mt-5 flex gap-3">
                     <button
-                      onClick={() =>
-                        updateStatus(request.id, 'Approved')
-                      }
+                      onClick={() => updateStatus(request.id, 'Approved')}
                       className="rounded-full bg-[#B7FF45] px-5 py-2 font-bold text-[#1B1025]"
                     >
                       Approve
                     </button>
 
                     <button
-                      onClick={() =>
-                        updateStatus(request.id, 'Rejected')
-                      }
+                      onClick={() => updateStatus(request.id, 'Rejected')}
                       className="rounded-full border border-red-500 px-5 py-2 text-red-400"
                     >
                       Reject
@@ -141,9 +199,7 @@ function Requests() {
 
                 {request.status === 'Approved' && (
                   <button
-                    onClick={() =>
-                      updateStatus(request.id, 'Returned')
-                    }
+                    onClick={() => updateStatus(request.id, 'Returned')}
                     className="mt-5 rounded-full bg-[#B7FF45] px-5 py-2 font-bold text-[#1B1025]"
                   >
                     Mark as Returned

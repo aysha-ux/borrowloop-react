@@ -1,5 +1,6 @@
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
 import Home from './Pages/Home'
 import Browse from './Pages/Browse'
 import ItemDetails from './Pages/ItemDetails'
@@ -11,7 +12,7 @@ import Profile from './Pages/Profile'
 import MyRequests from './Pages/MyRequests'
 import MyUploadedItems from './Pages/MyUploadedItems'
 import Pnf from './Pages/Pnf'
-
+import Dashboard from './Pages/Dashboard'
 
 function App() {
   return (
@@ -25,10 +26,10 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/requests" element={<Requests />} />
         <Route path="/profile" element={<Profile />} />
-<Route path="/my-requests" element={<MyRequests />} />
-<Route path="/my-items" element={<MyUploadedItems />} />
-<Route path="/*" element={<Pnf />} />
-
+        <Route path="/my-requests" element={<MyRequests />} />
+        <Route path="/my-items" element={<MyUploadedItems />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/*" element={<Pnf />} />
       </Routes>
     </BrowserRouter>
   )
