@@ -64,9 +64,19 @@
       "owner": "jyothi",
       "icon": "📕",
       "description": "maths s1 textbook",
-      "availability": "Not Available",
+      "availability": "Available",
       "ownerEmail": "jyo@gmail.com",
       "id": 8
+    },
+    {
+      "name": "violin",
+      "category": "Music",
+      "owner": "ananya",
+      "icon": "🎻",
+      "description": "it is new and in perfect condition",
+      "availability": "Not Available",
+      "ownerEmail": "ananya@gmail.com",
+      "id": 9
     }
   ],
   "users": [
@@ -181,8 +191,27 @@
       "ownerEmail": "jyo@gmail.com",
       "borrowerName": "Sara John",
       "borrowerEmail": "sara@gmail.com",
-      "status": "Approved",
+      "status": "Returned",
       "id": 8
+    },
+    {
+      "itemId": 5,
+      "itemName": "Drill Machine",
+      "owner": "Neha",
+      "borrowerName": "Ananya",
+      "borrowerEmail": "ananya@gmail.com",
+      "status": "Pending",
+      "id": 9
+    },
+    {
+      "itemId": 9,
+      "itemName": "violin",
+      "owner": "ananya",
+      "ownerEmail": "ananya@gmail.com",
+      "borrowerName": "Jyothi",
+      "borrowerEmail": "jyo@gmail.com",
+      "status": "Approved",
+      "id": 10
     }
   ]
 }
