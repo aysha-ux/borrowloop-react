@@ -49,7 +49,7 @@
       "availability": "Available"
     },
     {
-      "name": "Wireless Headphones",
+      "name": "Wireless Headphone",
       "category": "Electronics",
       "owner": "Ananya",
       "icon": "🎧",
@@ -64,20 +64,82 @@
       "owner": "jyothi",
       "icon": "📕",
       "description": "maths s1 textbook",
-      "availability": "Available",
+      "availability": "Not Available",
       "ownerEmail": "jyo@gmail.com",
       "id": 8
     },
     {
-      "name": "violin",
-      "category": "Music",
-      "owner": "ananya",
-      "icon": "🎻",
-      "description": "it is new and in perfect condition",
-      "availability": "Not Available",
-      "ownerEmail": "ananya@gmail.com",
+      "name": "hammer",
+      "category": "Tools",
+      "owner": "rahul",
+      "icon": "🔨",
+      "description": "new",
+      "availability": "Available",
+      "ownerEmail": "rahul@gmail.com",
       "id": 9
     }
+,
+{
+  "id": 10,
+  "name": "Bluetooth Speaker",
+  "category": "Electronics",
+  "owner": "Sara John",
+  "ownerEmail": "sara@gmail.com",
+  "icon": "🔊",
+  "description": "Portable Bluetooth speaker with good sound quality",
+  "availability": "Available"
+},
+{
+  "id": 11,
+  "name": "Badminton Racket",
+  "category": "Sports",
+  "owner": "Haya",
+  "ownerEmail": "haya@gmail.com",
+  "icon": "🏸",
+  "description": "Good condition badminton racket",
+  "availability": "Available"
+},
+{
+  "id": 12,
+  "name": "Tripod Stand",
+  "category": "Electronics",
+  "owner": "Sara John",
+  "ownerEmail": "sara@gmail.com",
+  "icon": "📸",
+  "description": "Adjustable tripod for photography",
+  "availability": "Available"
+},
+{
+  "id": 13,
+  "name": "Scientific Calculator",
+  "category": "Study",
+  "owner": "Haya",
+  "ownerEmail": "haya@gmail.com",
+  "icon": "🧮",
+  "description": "Scientific calculator for engineering students",
+  "availability": "Available"
+},
+{
+  "id": 14,
+  "name": "Camping Tent",
+  "category": "Outdoor",
+  "owner": "Ananya",
+  "ownerEmail": "ananya@gmail.com",
+  "icon": "⛺",
+  "description": "Two-person camping tent",
+  "availability": "Available"
+},
+{
+  "id": 15,
+  "name": "Wireless Mouse",
+  "category": "Electronics",
+  "owner": "Rahul",
+  "ownerEmail": "rahul@gmail.com",
+  "icon": "🖱️",
+  "description": "Wireless mouse in excellent condition",
+  "availability": "Not Available"
+}
+
   ],
   "users": [
     {
@@ -115,7 +177,33 @@
       "email": "jyo@gmail.com",
       "password": "jyo123",
       "id": 6
+    },
+    {
+      "name": "sona",
+      "email": "sona@gmal.com",
+      "password": "sona123",
+      "id": 7
+    },
+    {
+      "name": "Haya",
+      "email": "haya@gmail.com",
+      "password": "haya123",
+      "id": 8
     }
+,
+{
+  "id": 9,
+  "name": "Haya",
+  "email": "haya.demo@gmail.com",
+  "password": "haya123"
+},
+{
+  "id": 10,
+  "name": "Kevin",
+  "email": "kevin.demo@gmail.com",
+  "password": "kevin123"
+}
+
   ],
   "requests": [
     {
@@ -204,14 +292,56 @@
       "id": 9
     },
     {
-      "itemId": 9,
-      "itemName": "violin",
-      "owner": "ananya",
-      "ownerEmail": "ananya@gmail.com",
-      "borrowerName": "Jyothi",
-      "borrowerEmail": "jyo@gmail.com",
+      "itemId": 8,
+      "itemName": "maths textbook",
+      "owner": "jyothi",
+      "ownerEmail": "jyo@gmail.com",
+      "borrowerName": "Rahul",
+      "borrowerEmail": "rahul@gmail.com",
       "status": "Approved",
       "id": 10
     }
+,
+{
+  "id": 11,
+  "itemId": 10,
+  "itemName": "Bluetooth Speaker",
+  "owner": "Sara John",
+  "ownerEmail": "sara@gmail.com",
+  "borrowerName": "Haya",
+  "borrowerEmail": "haya.demo@gmail.com",
+  "status": "Pending"
+},
+{
+  "id": 12,
+  "itemId": 11,
+  "itemName": "Badminton Racket",
+  "owner": "Haya",
+  "ownerEmail": "haya@gmail.com",
+  "borrowerName": "Kevin",
+  "borrowerEmail": "kevin.demo@gmail.com",
+  "status": "Rejected"
+},
+{
+  "id": 13,
+  "itemId": 14,
+  "itemName": "Camping Tent",
+  "owner": "Ananya",
+  "ownerEmail": "ananya@gmail.com",
+  "borrowerName": "Kevin",
+  "borrowerEmail": "kevin.demo@gmail.com",
+  "status": "Returned"
+},
+{
+  "id": 14,
+  "itemId": 15,
+  "itemName": "Wireless Mouse",
+  "owner": "Rahul",
+  "ownerEmail": "rahul@gmail.com",
+  "borrowerName": "Haya",
+  "borrowerEmail": "haya.demo@gmail.com",
+  "status": "Approved"
+}
+
   ]
 }

@@ -23,17 +23,17 @@ function Header() {
 
   const location = useLocation()
 
-const goToHowItWorks = () => {
-  setMenuOpen(false)
+  const goToHowItWorks = () => {
+    setMenuOpen(false)
 
-  if (location.pathname === '/') {
-    document.getElementById('how-it-works')?.scrollIntoView({
-      behavior: 'smooth'
-    })
-  } else {
-    navigate('/#how-it-works')
+    if (location.pathname === '/') {
+      document.getElementById('how-it-works')?.scrollIntoView({
+        behavior: 'smooth'
+      })
+    } else {
+      navigate('/#how-it-works')
+    }
   }
-}
 
   return (
     <nav className="border-b border-white/10 bg-[#1B1025] px-6 py-5 md:px-10">
@@ -50,12 +50,7 @@ const goToHowItWorks = () => {
 
           <Link to="/" className="hover:text-[#B7FF45]">Home</Link>
           <Link to="/browse" className="hover:text-[#B7FF45]">Browse Items</Link>
-         <button
-  onClick={goToHowItWorks}
-  className="hover:text-[#B7FF45]"
->
-  How It Works
-</button>
+         
           {user && (
             <>
               <Link to="/upload" className="hover:text-[#B7FF45]">Upload Item</Link>
@@ -66,6 +61,12 @@ const goToHowItWorks = () => {
 
             </>
           )}
+           <button
+            onClick={goToHowItWorks}
+            className="hover:text-[#B7FF45]"
+          >
+            How It Works
+          </button>
 
         </div>
 
@@ -118,12 +119,12 @@ const goToHowItWorks = () => {
 
           <Link to="/" onClick={closeMenu}>Home</Link>
           <Link to="/browse" onClick={closeMenu}>Browse Items</Link>
-         <button
-  onClick={goToHowItWorks}
-  className="text-left hover:text-[#B7FF45]"
->
-  How It Works
-</button>
+          <button
+            onClick={goToHowItWorks}
+            className="text-left hover:text-[#B7FF45]"
+          >
+            How It Works
+          </button>
           {user ? (
             <>
               <Link to="/upload" onClick={closeMenu}>Upload Item</Link>

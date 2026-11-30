@@ -1,9 +1,9 @@
 
 import React, { useEffect, useState } from 'react'
-import axios from 'axios'
 import Header from '../Components/Header'
 import Footer from '../Components/Footer'
 import { useNavigate } from 'react-router-dom'
+import { getRequestsByBorrowerApi } from '../services/apiService'
 
 function MyRequests() {
   const [requests, setRequests] = useState([])
@@ -11,21 +11,26 @@ function MyRequests() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem('loggedInUser'))
-    if (!user) {
-  navigate('/login', { replace: true })
-  return
-}
+    const fetchRequests = async () => {
+      const user = JSON.parse(localStorage.getItem('loggedInUser'))
 
-    if (user) {
-      axios.get(`http://localhost:5000/requests?borrowerEmail=${user.email}`)
-        .then((response) => setRequests(response.data))
-        .catch((error) => console.log(error))
-        .finally(() => setLoading(false))
-    } else {
-      setLoading(false)
+      if (!user) {
+        navigate('/login', { replace: true })
+        return
+      }
+
+      try {
+        const response = await getRequestsByBorrowerApi(user.email)
+        setRequests(response.data)
+      } catch (error) {
+        console.log(error)
+      } finally {
+        setLoading(false)
+      }
     }
-  }, [])
+
+    fetchRequests()
+  }, [navigate])
 
   return (
     <>

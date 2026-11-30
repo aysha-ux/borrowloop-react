@@ -10,6 +10,7 @@ import Requests from './Pages/Requests'
 import Profile from './Pages/Profile'
 import MyRequests from './Pages/MyRequests'
 import MyUploadedItems from './Pages/MyUploadedItems'
+import Pnf from './Pages/Pnf'
 
 
 function App() {
@@ -26,6 +27,8 @@ function App() {
         <Route path="/profile" element={<Profile />} />
 <Route path="/my-requests" element={<MyRequests />} />
 <Route path="/my-items" element={<MyUploadedItems />} />
+<Route path="/*" element={<Pnf />} />
+
       </Routes>
     </BrowserRouter>
   )

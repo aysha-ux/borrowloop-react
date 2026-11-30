@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import Header from '../Components/Header'
 import Footer from '../Components/Footer'
-import axios from 'axios'
+import { getAllItemsApi } from '../services/apiService'
 import { Link } from 'react-router-dom'
 
 function Home() {
@@ -10,12 +10,18 @@ const [popularItems, setPopularItems] = useState([])
 const [loading, setLoading] = useState(true)
 
 useEffect(() => {
-  axios.get('http://localhost:5000/items')
-    .then((response) => {
+  const fetchPopularItems = async () => {
+    try {
+      const response = await getAllItemsApi()
       setPopularItems(response.data.slice(0, 3))
-    })
-    .catch((error) => console.log(error))
-    .finally(() => setLoading(false))
+    } catch (error) {
+      console.log(error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  fetchPopularItems()
 }, [])
 
   useEffect(() => {
@@ -69,11 +75,13 @@ useEffect(() => {
 </div>
         </div>
 
-        <div className="flex justify-center">
-          <div className="animate-float flex h-80 w-80 items-center justify-center rounded-full bg-gradient-to-br from-[#42145B] to-[#7438D8] text-9xl transition-transform duration-500 hover:scale-110 hover:rotate-3 md:h-96 md:w-96">
-            📦
-          </div>
-        </div>
+        <div className="flex justify-center items-center">
+  <img
+    src="/borrowloop-animation.svg"
+    alt="Shopping and sharing illustration"
+    className="w-full max-w-[500px] h-auto"
+  />
+</div>
 
       </section>
 

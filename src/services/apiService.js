@@ -20,6 +20,8 @@ export const deleteItemApi = (id) =>
 
 
 // USERS
+export const getUserByEmailApi = (email) =>
+  axiosService('GET', `/users?email=${encodeURIComponent(email)}`)
 
 export const getAllUsersApi = () =>
   axiosService('GET', '/users')

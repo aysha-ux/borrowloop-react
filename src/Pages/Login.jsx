@@ -1,47 +1,41 @@
 
 import React from 'react'
-import axios from 'axios'
-import { useNavigate } from 'react-router-dom'
-import { Link } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
+import { getUserByEmailApi } from '../services/apiService'
 
 function Login() {
   const navigate = useNavigate()
 
- 
-const handleLogin = async (e) => {
-  e.preventDefault()
+  const handleLogin = async (e) => {
+    e.preventDefault()
 
-  const formData = new FormData(e.target)
-  const userData = Object.fromEntries(formData.entries())
+    const formData = new FormData(e.target)
+    const userData = Object.fromEntries(formData.entries())
 
-  const email = userData.email.trim().toLowerCase()
+    const email = userData.email.trim().toLowerCase()
 
-  try {
-    const response = await axios.get(
-      `http://localhost:5000/users?email=${encodeURIComponent(email)}`
-    )
+    try {
+      const response = await getUserByEmailApi(email)
 
-    if (
-      response.data.length > 0 &&
-      response.data[0].password === userData.password
-    ) {
-      localStorage.setItem(
-        'loggedInUser',
-        JSON.stringify(response.data[0])
-      )
+      if (
+        response.data.length > 0 &&
+        response.data[0].password === userData.password
+      ) {
+        localStorage.setItem(
+          'loggedInUser',
+          JSON.stringify(response.data[0])
+        )
 
-      alert('Login successful!')
-      navigate('/browse')
-    } else {
-      alert('Invalid email or password!')
+        alert('Login successful!')
+        navigate('/browse')
+      } else {
+        alert('Invalid email or password!')
+      }
+    } catch (error) {
+      console.log(error)
+      alert('Login failed!')
     }
-
-  } catch (error) {
-    console.log(error)
-    alert('Login failed!')
   }
-}
-
 
   return (
     <div className="min-h-screen bg-[#1B1025] px-5 py-16 text-white">
@@ -71,15 +65,16 @@ const handleLogin = async (e) => {
           >
             Login
           </button>
+
           <p className="mt-6 text-center text-gray-400">
-  Don't have an account?{' '}
-  <Link
-    to="/register"
-    className="font-semibold text-[#B7FF45] hover:underline"
-  >
-    Register
-  </Link>
-</p>
+            Don't have an account?{' '}
+            <Link
+              to="/register"
+              className="font-semibold text-[#B7FF45] hover:underline"
+            >
+              Register
+            </Link>
+          </p>
         </form>
       </div>
     </div>
