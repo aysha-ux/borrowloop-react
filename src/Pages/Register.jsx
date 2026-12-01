@@ -2,6 +2,12 @@
 import React from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import {
+  FaUser,
+  FaEnvelope,
+  FaLock,
+  FaArrowRight
+} from 'react-icons/fa'
+import {
   getUserByEmailApi,
   registerUserApi
 } from '../services/apiService'
@@ -15,10 +21,11 @@ function Register() {
     const formData = new FormData(e.target)
     const newUser = Object.fromEntries(formData.entries())
 
+    newUser.name = newUser.name.trim()
+    newUser.email = newUser.email.trim().toLowerCase()
+
     try {
-      const response = await getUserByEmailApi(
-        newUser.email.trim().toLowerCase()
-      )
+      const response = await getUserByEmailApi(newUser.email)
 
       if (response.data.length > 0) {
         alert('This email is already registered!')
@@ -35,54 +42,131 @@ function Register() {
     }
   }
 
+  const inputStyle = "w-full rounded-xl border border-gray-200 bg-white py-3.5 pl-12 pr-4 text-[#26363A] outline-none transition placeholder:text-gray-400 focus:border-[#8FD6D3] focus:ring-2 focus:ring-[#8FD6D3]/30"
+
   return (
-    <div className="min-h-screen bg-[#1B1025] px-5 py-16 text-white">
-      <div className="mx-auto max-w-md rounded-2xl bg-[#25202D] p-8">
-        <h1 className="text-center text-3xl font-bold">
-          Create Account
-        </h1>
+    <div className="flex min-h-screen items-center justify-center bg-[#FDF2EE] px-5 py-12">
 
-        <form onSubmit={handleRegister} className="mt-8 space-y-5">
-          <input
-            name="name"
-            placeholder="Full Name"
-            required
-            className="w-full rounded-lg bg-[#352441] p-4 outline-none"
-          />
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl md:grid-cols-2">
 
-          <input
-            type="email"
-            name="email"
-            placeholder="Email Address"
-            required
-            className="w-full rounded-lg bg-[#352441] p-4 outline-none"
-          />
+        {/* Left Side */}
+        <div className="flex flex-col justify-between bg-[#26363A] p-8 text-white md:p-12">
 
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            required
-            className="w-full rounded-lg bg-[#352441] p-4 outline-none"
-          />
+          <Link to="/" className="text-3xl font-extrabold tracking-tight">
+            Borrow<span className="text-[#F85B4A]">Loop.</span>
+          </Link>
 
-          <button
-            type="submit"
-            className="w-full rounded-full bg-[#B7FF45] py-3 font-bold text-[#1B1025] transition hover:scale-105"
-          >
-            Register
-          </button>
+          <div className="my-12">
+            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#D6E85A] text-3xl text-[#26363A]">
+              ♻
+            </div>
 
-          <p className="mt-6 text-center text-gray-400">
-            Already have an account?{' '}
-            <Link
-              to="/login"
-              className="font-semibold text-[#B7FF45] hover:underline"
-            >
-              Login
-            </Link>
+            <h1 className="text-4xl font-extrabold leading-tight md:text-5xl">
+              Borrow More.
+              <br />
+              <span className="text-[#D6E85A]">Buy Less.</span>
+            </h1>
+
+            <p className="mt-5 max-w-sm leading-7 text-white/70">
+              Join a community that believes useful things are better when shared.
+            </p>
+          </div>
+
+          <p className="text-sm text-white/50">
+            Made for a sharing community.
           </p>
-        </form>
+        </div>
+
+        {/* Right Side */}
+        <div className="p-8 md:p-12">
+
+          <div className="mb-8">
+            <p className="text-sm font-bold tracking-widest text-[#F85B4A]">
+              GET STARTED
+            </p>
+
+            <h2 className="mt-2 text-3xl font-extrabold text-[#26363A]">
+              Create Account
+            </h2>
+
+            <p className="mt-2 text-sm text-gray-500">
+              Create your account and start sharing.
+            </p>
+          </div>
+
+          <form onSubmit={handleRegister} className="space-y-5">
+
+            <div>
+              <label className="mb-2 block text-sm font-bold text-[#26363A]">
+                Full Name
+              </label>
+
+              <div className="relative">
+                <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-[#55BDB7]" />
+                <input
+                  name="name"
+                  placeholder="Enter your full name"
+                  required
+                  className={inputStyle}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-2 block text-sm font-bold text-[#26363A]">
+                Email Address
+              </label>
+
+              <div className="relative">
+                <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-[#55BDB7]" />
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Enter your email"
+                  required
+                  className={inputStyle}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-2 block text-sm font-bold text-[#26363A]">
+                Password
+              </label>
+
+              <div className="relative">
+                <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-[#55BDB7]" />
+                <input
+                  type="password"
+                  name="password"
+                  placeholder="Create a password"
+                  required
+                  minLength="6"
+                  className={inputStyle}
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#F85B4A] py-4 font-bold text-white transition hover:bg-[#e94d3d]"
+            >
+              Create Account
+              <FaArrowRight />
+            </button>
+
+            <p className="pt-3 text-center text-sm text-gray-500">
+              Already have an account?{' '}
+              <Link
+                to="/login"
+                className="font-bold text-[#F85B4A] hover:underline"
+              >
+                Login
+              </Link>
+            </p>
+
+          </form>
+        </div>
       </div>
     </div>
   )

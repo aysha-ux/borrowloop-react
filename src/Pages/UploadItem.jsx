@@ -1,7 +1,17 @@
-import React, { useEffect } from 'react'
+
+import React, { useEffect, useState } from 'react'
 import Header from '../Components/Header'
 import Footer from '../Components/Footer'
 import { useNavigate } from 'react-router-dom'
+import {
+  FaBoxOpen,
+  FaTag,
+  FaUser,
+  FaSmile,
+  FaAlignLeft,
+  FaCheckCircle,
+  FaCloudUploadAlt
+} from 'react-icons/fa'
 import {
   addItemApi,
   addActivityApi
@@ -9,6 +19,8 @@ import {
 
 function UploadItem() {
   const navigate = useNavigate()
+  const [category, setCategory] = useState('')
+const [customCategory, setCustomCategory] = useState('')
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem('loggedInUser'))
@@ -31,10 +43,19 @@ function UploadItem() {
 
     const formData = new FormData(e.target)
 
-    const newItem = {
-      ...Object.fromEntries(formData.entries()),
-      ownerEmail: loggedInUser.email
-    }
+   const selectedCategory =
+  category === 'Other' ? customCategory.trim() : category
+
+if (!selectedCategory) {
+  alert('Please enter a category!')
+  return
+}
+
+const newItem = {
+  ...Object.fromEntries(formData.entries()),
+  category: selectedCategory,
+  ownerEmail: loggedInUser.email
+}
 
     try {
       await addItemApi(newItem)
@@ -55,100 +76,195 @@ function UploadItem() {
 
       alert('Item uploaded successfully!')
       e.target.reset()
+      setCategory('')
+setCustomCategory('')
     } catch (error) {
       console.log(error)
       alert('Something went wrong!')
     }
   }
 
+  const inputStyle = "mt-2 w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-[#26363A] outline-none transition placeholder:text-gray-400 focus:border-[#8FD6D3] focus:ring-2 focus:ring-[#8FD6D3]/30"
+
+  const labelStyle = "flex items-center gap-2 text-sm font-bold text-[#26363A]"
+
   return (
     <>
       <Header />
 
-      <div className="min-h-screen bg-[#1B1025] px-6 py-16 text-white">
-        <div className="mx-auto max-w-2xl rounded-2xl bg-[#25202D] p-8">
+      <div className="min-h-screen bg-white">
 
-          <h1 className="text-center text-3xl font-bold">
-            Upload <span className="text-[#B7FF45]">Your Item</span>
+        {/* Hero Section */}
+        <section className="bg-[#FDF2EE] px-6 py-14 text-center md:py-16">
+          <p className="font-bold tracking-widest text-[#F85B4A]">
+            GIVE YOUR ITEMS A SECOND LIFE
+          </p>
+
+          <h1 className="mt-3 text-4xl font-extrabold text-[#26363A] md:text-5xl">
+            Share What You <span className="text-[#F85B4A]">Own.</span>
           </h1>
 
-          <form onSubmit={handleSubmit} className="mt-10 space-y-6">
+          <p className="mt-4 text-[#26363A]/75">
+            Upload an item and let someone in your community borrow it.
+          </p>
+        </section>
 
-            <div>
-              <label>Item Name</label>
-              <input
-                name="name"
-                type="text"
-                placeholder="Enter item name"
-                required
-                className="mt-2 w-full rounded-lg border border-white/20 bg-[#1B1025] p-3 outline-none focus:border-[#B7FF45]"
-              />
+        {/* Upload Form */}
+        <section className="px-6 py-12 md:py-16">
+          <div className="mx-auto max-w-2xl">
+
+            <div className="mb-8">
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#DDF2EF] text-xl text-[#26363A]">
+                  <FaBoxOpen />
+                </div>
+
+                <div>
+                  <h2 className="text-2xl font-extrabold text-[#26363A]">
+                    Item Information
+                  </h2>
+                  <p className="mt-1 text-sm text-gray-500">
+                    Fill in the details below to list your item.
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <div>
-              <label>Category</label>
-              <select
-                name="category"
-                required
-                className="mt-2 w-full rounded-lg border border-white/20 bg-[#1B1025] p-3 outline-none focus:border-[#B7FF45]"
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-6 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm md:p-9"
+            >
+
+              {/* Item Name */}
+              <div>
+                <label className={labelStyle}>
+                  <FaBoxOpen className="text-[#55BDB7]" />
+                  Item Name
+                </label>
+
+                <input
+                  name="name"
+                  type="text"
+                  placeholder="Enter item name"
+                  required
+                  className={inputStyle}
+                />
+              </div>
+
+             {/* Category */}
+<div>
+  <label className={labelStyle}>
+    <FaTag className="text-[#55BDB7]" />
+    Category
+  </label>
+
+  <select
+    name="category"
+    value={category}
+    onChange={(e) => setCategory(e.target.value)}
+    required
+    className={inputStyle}
+  >
+    <option value="">Select Category</option>
+    <option>Electronics</option>
+    <option>Music</option>
+    <option>Books</option>
+    <option>Tools</option>
+    <option>Gaming</option>
+    <option value="Other">+ Add New Category</option>
+  </select>
+
+  {category === 'Other' && (
+    <input
+      type="text"
+      value={customCategory}
+      onChange={(e) => setCustomCategory(e.target.value)}
+      placeholder="Enter your new category"
+      required
+      className={inputStyle}
+    />
+  )}
+</div>
+
+              {/* Owner Name */}
+              <div>
+                <label className={labelStyle}>
+                  <FaUser className="text-[#55BDB7]" />
+                  Owner Name
+                </label>
+
+                <input
+                  name="owner"
+                  type="text"
+                  placeholder="Enter your name"
+                  required
+                  className={inputStyle}
+                />
+              </div>
+
+              {/* Item Emoji */}
+              <div>
+                <label className={labelStyle}>
+                  <FaSmile className="text-[#55BDB7]" />
+                  Item Emoji
+                </label>
+
+                <input
+                  name="icon"
+                  type="text"
+                  placeholder="Example: 📷"
+                  required
+                  className={inputStyle}
+                />
+              </div>
+
+              {/* Description */}
+              <div>
+                <label className={labelStyle}>
+                  <FaAlignLeft className="text-[#55BDB7]" />
+                  Description
+                </label>
+
+                <textarea
+                  name="description"
+                  rows="4"
+                  placeholder="Describe your item..."
+                  required
+                  className={`${inputStyle} resize-none`}
+                />
+              </div>
+
+              {/* Availability */}
+              <div>
+                <label className={labelStyle}>
+                  <FaCheckCircle className="text-[#55BDB7]" />
+                  Availability
+                </label>
+
+                <select
+                  name="availability"
+                  required
+                  defaultValue=""
+                  className={inputStyle}
+                >
+                  <option disabled value="">Select Availability</option>
+                  <option value="Available">Available</option>
+                  <option value="Not Available">Not Available</option>
+                </select>
+              </div>
+
+              {/* Submit Button */}
+              <button
+                type="submit"
+                className="flex w-full items-center justify-center gap-3 rounded-full bg-[#F85B4A] py-4 font-bold text-white transition hover:bg-[#e94d3d]"
               >
-                <option hidden value="">Select Category</option>
-                <option>Electronics</option>
-                <option>Music</option>
-                <option>Books</option>
-                <option>Tools</option>
-                <option>Gaming</option>
-              </select>
-            </div>
+                <FaCloudUploadAlt className="text-lg" />
+                Upload Item
+              </button>
 
-            <div>
-              <label>Owner Name</label>
-              <input
-                name="owner"
-                type="text"
-                placeholder="Enter your name"
-                required
-                className="mt-2 w-full rounded-lg border border-white/20 bg-[#1B1025] p-3 outline-none focus:border-[#B7FF45]"
-              />
-            </div>
-
-            <div>
-              <label>Item Emoji</label>
-              <input
-                name="icon"
-                type="text"
-                placeholder="Example: 📷"
-                required
-                className="mt-2 w-full rounded-lg border border-white/20 bg-[#1B1025] p-3 outline-none focus:border-[#B7FF45]"
-              />
-            </div>
-
-            <textarea
-              name="description"
-              placeholder="Describe your item..."
-              required
-              className="w-full rounded-lg bg-[#352441] p-4 text-white outline-none"
-            />
-
-            <select
-              name="availability"
-              required
-              className="w-full rounded-lg bg-[#352441] p-4 text-white outline-none"
-            >
-              <option value="">Select Availability</option>
-              <option value="Available">Available</option>
-              <option value="Not Available">Not Available</option>
-            </select>
-
-            <button
-              type="submit"
-              className="w-full rounded-full bg-[#B7FF45] py-3 font-bold text-[#1B1025] transition-transform hover:scale-105"
-            >
-              Upload Item
-            </button>
-
-          </form>
-        </div>
+            </form>
+          </div>
+        </section>
       </div>
 
       <Footer />

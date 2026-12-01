@@ -147,6 +147,26 @@
       "availability": "Available",
       "ownerEmail": "rahul@gmail.com",
       "id": 16
+    },
+    {
+      "name": "football",
+      "category": "sports",
+      "owner": "rahul",
+      "icon": "⚽",
+      "description": "new",
+      "availability": "Available",
+      "ownerEmail": "rahul@gmail.com",
+      "id": 17
+    },
+    {
+      "name": "basketball",
+      "category": "sports",
+      "owner": "soja",
+      "icon": "🏀",
+      "description": "perfect condition",
+      "availability": "Available",
+      "ownerEmail": "soja@gmail.com",
+      "id": 18
     }
   ],
   "users": [
@@ -209,6 +229,12 @@
       "name": "Kevin",
       "email": "kevin.demo@gmail.com",
       "password": "kevin123"
+    },
+    {
+      "name": "soja",
+      "email": "soja@gmail.com",
+      "password": "soja123",
+      "id": 11
     }
   ],
   "requests": [
@@ -363,7 +389,7 @@
       "owner": "Rahul",
       "borrowerName": "Haya",
       "borrowerEmail": "haya@gmail.com",
-      "status": "Pending",
+      "status": "Returned",
       "id": 16
     },
     {
@@ -741,6 +767,57 @@
       "message": "You uploaded m m",
       "createdAt": "2026-11-30T17:00:32.942Z",
       "id": 26
+    },
+    {
+      "userEmail": "rahul@gmail.com",
+      "actorName": "Rahul",
+      "action": "UPLOAD",
+      "itemName": "football",
+      "message": "You uploaded football",
+      "createdAt": "2026-12-01T07:27:18.320Z",
+      "id": 27
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "Acoustic Guitar",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 16,
+      "createdAt": "2026-12-01T07:29:30.132Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You approved Haya's request for Acoustic Guitar",
+      "id": 28
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "Acoustic Guitar",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 16,
+      "createdAt": "2026-12-01T07:29:30.132Z",
+      "userEmail": "haya@gmail.com",
+      "message": "Your request for Acoustic Guitar was approved by Rahul",
+      "id": 29
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "Acoustic Guitar",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 16,
+      "createdAt": "2026-12-01T07:29:48.615Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You marked Acoustic Guitar as returned",
+      "id": 30
+    },
+    {
+      "userEmail": "soja@gmail.com",
+      "actorName": "soja",
+      "action": "UPLOAD",
+      "itemName": "basketball",
+      "message": "You uploaded basketball",
+      "createdAt": "2026-12-01T07:45:39.205Z",
+      "id": 31
     }
   ]
 }

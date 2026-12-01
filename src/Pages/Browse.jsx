@@ -1,12 +1,12 @@
 
 import React, { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { FaSearch, FaArrowRight } from 'react-icons/fa'
 import { getAllItemsApi } from '../services/apiService'
 import Footer from '../Components/Footer'
 import Header from '../Components/Header'
 
 function Browse() {
-
   const [search, setSearch] = useState('')
   const [searchParams] = useSearchParams()
   const [category, setCategory] = useState(
@@ -39,110 +39,171 @@ function Browse() {
     (category === 'All' || item.category === category)
   )
 
-  if (loading) {
-    return <h2 className="mt-20 text-center text-white">Loading items...</h2>
-  }
+  const categories = [
+  'All',
+  ...new Set(items.map(item => item.category).filter(Boolean))
+]
+
+  const imageBackgrounds = [
+    'bg-[#DDF2EF]',
+    'bg-[#FDF2EE]',
+    'bg-[#E4F0FA]'
+  ]
 
   return (
     <>
       <Header />
 
-      <div className="min-h-screen bg-[#1B1025] px-10 py-16 text-white">
+      <div className="min-h-screen bg-white">
 
-        <div className="text-center">
-          <p className="font-semibold tracking-widest text-[#B7FF45]">
+        {/* Hero Section */}
+        <section className="bg-[#FDF2EE] px-6 py-16 text-center md:py-20">
+          <p className="font-bold tracking-widest text-[#F85B4A]">
             EXPLORE & BORROW
           </p>
 
-          <h1 className="mt-3 text-4xl font-bold">
-            Browse <span className="text-[#B7FF45]">Items</span>
+          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#26363A] md:text-5xl">
+            Browse <span className="text-[#F85B4A]">Items</span>
           </h1>
 
-          <p className="mt-3 text-gray-400">
+          <p className="mt-4 text-base text-[#26363A]/75 md:text-lg">
             Find something useful shared by your community.
           </p>
-        </div>
+        </section>
 
-        {/* Search Bar */}
-        <div className="mx-auto mt-10 max-w-xl">
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search for items..."
-            className="w-full rounded-full border border-white/20 bg-[#25202D] px-6 py-4 text-white outline-none focus:border-[#B7FF45]"
-          />
-        </div>
+        {/* Search and Filters */}
+        <section className="px-6 pt-8 md:px-12">
 
-        {/* Category Filters */}
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          {['All', 'Electronics', 'Music', 'Books', 'Tools', 'Gaming'].map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setCategory(cat)}
-              className={`rounded-full px-6 py-2 font-semibold transition-all duration-300 ${
-                category === cat
-                  ? 'bg-[#B7FF45] text-[#1B1025]'
-                  : 'border border-white/20 text-white hover:border-[#B7FF45]'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+          {/* Search Bar */}
+          <div className="relative mx-auto max-w-2xl">
+            <FaSearch className="absolute left-5 top-1/2 -translate-y-1/2 text-lg text-gray-400" />
 
-        {/* Items Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search for items..."
+              className="w-full rounded-full border border-gray-200 bg-white py-4 pl-14 pr-6 text-[#26363A] shadow-sm outline-none transition placeholder:text-gray-400 focus:border-[#8FD6D3] focus:ring-2 focus:ring-[#8FD6D3]/30"
+            />
+          </div>
 
-          {filteredItems.length === 0 ? (
-            <p className="col-span-full text-center text-gray-400">
-              No items found.
-            </p>
-          ) : (
-            filteredItems.map((item) => (
-              <div
-                key={item.id}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-[#25202D] transition-all duration-300 hover:-translate-y-2 hover:border-[#B7FF45] hover:shadow-lg"
+          {/* Category Filters */}
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setCategory(cat)}
+                className={`rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-200 ${
+                  category === cat
+                    ? 'bg-[#D6E85A] text-[#26363A]'
+                    : 'border border-gray-200 bg-white text-[#26363A] hover:border-[#8FD6D3] hover:bg-[#F0FAF9]'
+                }`}
               >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </section>
 
-                <div className="flex h-48 items-center justify-center bg-[#42145B] text-7xl">
-                  {item.icon || '📦'}
-                </div>
+        {/* Items Section */}
+        <section className="px-6 py-12 md:px-12 md:py-16">
+          <div className="mx-auto max-w-7xl">
 
-                <div className="p-5">
-                  <p className="text-sm text-[#B7FF45]">{item.category}</p>
+            <div className="mb-8 flex items-center justify-between">
+              <div>
+                <h2 className="text-2xl font-bold text-[#26363A]">
+                  {category === 'All' ? 'Explore Items' : category}
+                </h2>
 
-                  <h2 className="mt-2 text-xl font-bold">{item.name}</h2>
-
-                  {/* Availability Status */}
-                  <p
-                    className={`mt-2 text-sm font-semibold ${
-                      item.availability === 'Available'
-                        ? 'text-[#B7FF45]'
-                        : item.availability === 'Not Available'
-                          ? 'text-red-400'
-                          : 'text-gray-400'
-                    }`}
-                  >
-                    {item.availability || 'Availability not set'}
-                  </p>
-
-                  <p className="mt-2 text-sm text-gray-400">
-                    Shared by {item.owner}
-                  </p>
-
-                  <button
-                    onClick={() => navigate(`/item/${item.id}`)}
-                    className="mt-5 w-full rounded-full bg-[#B7FF45] py-3 font-bold text-[#1B1025] transition-transform hover:scale-105"
-                  >
-                    View Details
-                  </button>
-                </div>
+                <p className="mt-1 text-sm text-gray-500">
+                  Find something useful to borrow
+                </p>
               </div>
-            ))
-          )}
 
-        </div>
+              {!loading && (
+                <span className="text-sm font-medium text-gray-500">
+                  {filteredItems.length} items
+                </span>
+              )}
+            </div>
+
+            {loading ? (
+              <p className="py-20 text-center font-semibold text-[#26363A]">
+                Loading items...
+              </p>
+            ) : filteredItems.length === 0 ? (
+              <div className="py-20 text-center">
+                <p className="text-5xl">🔍</p>
+
+                <h3 className="mt-4 text-xl font-bold text-[#26363A]">
+                  No items found
+                </h3>
+
+                <p className="mt-2 text-gray-500">
+                  Try another search or category.
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+
+                {filteredItems.map((item, index) => (
+                  <div
+                    key={item.id}
+                    className="group overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                  >
+
+                    {/* Item Icon Area */}
+                    <div className={`relative flex h-52 items-center justify-center text-7xl ${
+                      imageBackgrounds[index % 3]
+                    }`}>
+                      <span className="transition-transform duration-300 group-hover:scale-110">
+                        {item.icon || '📦'}
+                      </span>
+
+                      {/* Availability Badge */}
+                      <span
+                        className={`absolute right-4 top-4 rounded-full px-3 py-1.5 text-xs font-bold ${
+                          item.availability === 'Available'
+                            ? 'bg-green-100 text-green-700'
+                            : item.availability === 'Not Available'
+                              ? 'bg-red-100 text-red-600'
+                              : item.availability === 'Returned'
+                                ? 'bg-blue-100 text-blue-700'
+                                : 'bg-gray-100 text-gray-600'
+                        }`}
+                      >
+                        {item.availability || 'Availability not set'}
+                      </span>
+                    </div>
+
+                    {/* Item Details */}
+                    <div className="p-5">
+                      <p className="text-sm font-semibold text-[#55BDB7]">
+                        {item.category}
+                      </p>
+
+                      <h3 className="mt-2 text-xl font-bold text-[#26363A]">
+                        {item.name}
+                      </h3>
+
+                      <p className="mt-2 text-sm text-gray-500">
+                        Shared by <span className="font-semibold text-[#26363A]">{item.owner}</span>
+                      </p>
+
+                      <button
+                        onClick={() => navigate(`/item/${item.id}`)}
+                        className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#F85B4A] py-3 font-bold text-white transition hover:bg-[#e94d3d]"
+                      >
+                        View Details <FaArrowRight />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+
+              </div>
+            )}
+          </div>
+        </section>
       </div>
 
       <Footer />

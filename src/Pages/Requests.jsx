@@ -4,13 +4,21 @@ import Header from '../Components/Header'
 import Footer from '../Components/Footer'
 import { useNavigate } from 'react-router-dom'
 import {
+  FaBoxOpen,
+  FaUser,
+  FaEnvelope,
+  FaCheckCircle,
+  FaTimesCircle,
+  FaUndo,
+  FaInbox
+} from 'react-icons/fa'
+import {
   getRequestsByOwnerApi,
   updateRequestApi,
   updateItemApi,
   addActivityApi,
   getAllRequestsApi
 } from '../services/apiService'
-
 
 function Requests() {
   const [requests, setRequests] = useState([])
@@ -31,12 +39,12 @@ function Requests() {
       try {
         const response = await getAllRequestsApi()
 
-const myRequests = response.data.filter(request =>
-  request.ownerEmail === user.email ||
-  (!request.ownerEmail && request.owner === user.name)
-)
+        const myRequests = response.data.filter(request =>
+          request.ownerEmail === user.email ||
+          (!request.ownerEmail && request.owner === user.name)
+        )
 
-setRequests(myRequests)
+        setRequests(myRequests)
       } catch (error) {
         console.log(error)
       }
@@ -51,10 +59,8 @@ setRequests(myRequests)
 
       if (!request || !currentUser) return
 
-      // Update request status
       const response = await updateRequestApi(id, { status })
 
-      // Update item availability
       if (status === 'Approved') {
         await updateItemApi(request.itemId, {
           availability: 'Not Available'
@@ -73,7 +79,6 @@ setRequests(myRequests)
         )
       )
 
-      // Create activity records for both users
       const messages = {
         Approved: {
           owner: `You approved ${request.borrowerName}'s request for ${request.itemName}`,
@@ -114,7 +119,6 @@ setRequests(myRequests)
         })
       }
 
-      // Save activities for Dashboard
       try {
         await Promise.all(
           activities.map(activity => addActivityApi(activity))
@@ -131,84 +135,175 @@ setRequests(myRequests)
     }
   }
 
+  const pendingCount = requests.filter(r => r.status === 'Pending').length
+
   return (
     <>
       <Header />
 
-      <div className="min-h-screen bg-[#1B1025] px-5 py-16 text-white">
-        <h1 className="mb-10 text-center text-4xl font-bold">
-          Borrow Requests
-        </h1>
+      <div className="min-h-screen bg-white">
 
-        <div className="mx-auto max-w-3xl space-y-5">
-          {requests.length === 0 ? (
-            <p className="text-center text-gray-400">
-              No requests yet.
-            </p>
-          ) : (
-            requests.map(request => (
-              <div
-                key={request.id}
-                className="rounded-2xl bg-[#25202D] p-6"
-              >
-                <h2 className="text-xl font-bold">
-                  {request.itemName}
+        {/* Page Heading */}
+        <section className="bg-[#FDF2EE] px-6 py-14 text-center md:py-16">
+          <p className="font-bold tracking-widest text-[#F85B4A]">
+            YOUR COMMUNITY
+          </p>
+
+          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#26363A] md:text-5xl">
+            Borrow <span className="text-[#F85B4A]">Requests</span>
+          </h1>
+
+          <p className="mt-4 text-[#26363A]/70">
+            Manage the borrowing requests for your shared items.
+          </p>
+        </section>
+
+        {/* Request List */}
+        <section className="px-5 py-12 md:px-10 md:py-16">
+          <div className="mx-auto max-w-4xl">
+
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-2xl font-bold text-[#26363A]">
+                  Received Requests
                 </h2>
-
-                <p className="mt-2 text-gray-400">
-                  Requested by: {request.borrowerName}
+                <p className="mt-1 text-sm text-gray-500">
+                  Review and manage requests from borrowers.
                 </p>
-
-                <p className="text-gray-400">
-                  {request.borrowerEmail}
-                </p>
-
-                <p className="mt-3">
-                  Status:{' '}
-                  <span
-                    className={
-                      request.status === 'Approved' ||
-                      request.status === 'Returned'
-                        ? 'text-[#B7FF45]'
-                        : request.status === 'Rejected'
-                        ? 'text-red-500'
-                        : 'text-yellow-400'
-                    }
-                  >
-                    {request.status}
-                  </span>
-                </p>
-
-                {request.status === 'Pending' && (
-                  <div className="mt-5 flex gap-3">
-                    <button
-                      onClick={() => updateStatus(request.id, 'Approved')}
-                      className="rounded-full bg-[#B7FF45] px-5 py-2 font-bold text-[#1B1025]"
-                    >
-                      Approve
-                    </button>
-
-                    <button
-                      onClick={() => updateStatus(request.id, 'Rejected')}
-                      className="rounded-full border border-red-500 px-5 py-2 text-red-400"
-                    >
-                      Reject
-                    </button>
-                  </div>
-                )}
-
-                {request.status === 'Approved' && (
-                  <button
-                    onClick={() => updateStatus(request.id, 'Returned')}
-                    className="mt-5 rounded-full bg-[#B7FF45] px-5 py-2 font-bold text-[#1B1025]"
-                  >
-                    Mark as Returned
-                  </button>
-                )}
               </div>
-            ))
-          )}
-        </div>
+
+              <span className="rounded-full bg-[#F0F4C9] px-4 py-2 text-sm font-bold text-[#26363A]">
+                {pendingCount} Pending
+              </span>
+            </div>
+
+            {requests.length === 0 ? (
+              <div className="rounded-3xl border border-gray-200 bg-[#FAFCFB] px-6 py-16 text-center">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#DDF2EF]">
+                  <FaInbox className="text-2xl text-[#55BDB7]" />
+                </div>
+
+                <h3 className="mt-5 text-xl font-bold text-[#26363A]">
+                  No requests yet
+                </h3>
+
+                <p className="mt-2 text-sm text-gray-500">
+                  When someone requests one of your items, it will appear here.
+                </p>
+
+                <button
+                  onClick={() => navigate('/browse')}
+                  className="mt-6 rounded-full bg-[#26363A] px-6 py-3 font-bold text-white transition hover:bg-[#3b5156]"
+                >
+                  Explore Items
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-5">
+                {requests.map(request => (
+                  <div
+                    key={request.id}
+                    className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:shadow-md md:p-7"
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+
+                      <div className="flex items-center gap-4">
+                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#DDF2EF]">
+                          <FaBoxOpen className="text-2xl text-[#55BDB7]" />
+                        </div>
+
+                        <div>
+                          <h3 className="text-xl font-bold text-[#26363A]">
+                            {request.itemName}
+                          </h3>
+
+                          <p className="mt-1 text-sm text-gray-500">
+                            Borrow request
+                          </p>
+                        </div>
+                      </div>
+
+                      <span
+                        className={`rounded-full px-4 py-2 text-xs font-bold ${
+                          request.status === 'Approved'
+                            ? 'bg-[#DDF2EF] text-[#267D75]'
+                            : request.status === 'Returned'
+                            ? 'bg-[#E2F2F8] text-[#28749A]'
+                            : request.status === 'Rejected'
+                            ? 'bg-[#FCE5DF] text-[#D94B3D]'
+                            : 'bg-[#F0F4C9] text-[#68751E]'
+                        }`}
+                      >
+                        {request.status}
+                      </span>
+                    </div>
+
+                    <div className="mt-6 space-y-3 rounded-xl bg-[#FAFCFB] p-4">
+                      <p className="flex items-center gap-3 text-sm text-gray-600">
+                        <FaUser className="text-[#55BDB7]" />
+                        <span>
+                          Requested by:{' '}
+                          <strong className="text-[#26363A]">
+                            {request.borrowerName}
+                          </strong>
+                        </span>
+                      </p>
+
+                      <p className="flex items-center gap-3 break-all text-sm text-gray-600">
+                        <FaEnvelope className="text-[#55BDB7]" />
+                        {request.borrowerEmail}
+                      </p>
+                    </div>
+
+                    {request.status === 'Pending' && (
+                      <div className="mt-6 flex flex-wrap gap-3">
+                        <button
+                          onClick={() => updateStatus(request.id, 'Approved')}
+                          className="flex items-center gap-2 rounded-full bg-[#D6E85A] px-6 py-3 font-bold text-[#26363A] transition hover:bg-[#c6d747]"
+                        >
+                          <FaCheckCircle />
+                          Approve
+                        </button>
+
+                        <button
+                          onClick={() => updateStatus(request.id, 'Rejected')}
+                          className="flex items-center gap-2 rounded-full border border-[#F85B4A] px-6 py-3 font-bold text-[#F85B4A] transition hover:bg-[#FCE5DF]"
+                        >
+                          <FaTimesCircle />
+                          Reject
+                        </button>
+                      </div>
+                    )}
+
+                    {request.status === 'Approved' && (
+                      <button
+                        onClick={() => updateStatus(request.id, 'Returned')}
+                        className="mt-6 flex items-center gap-2 rounded-full bg-[#26363A] px-6 py-3 font-bold text-white transition hover:bg-[#3b5156]"
+                      >
+                        <FaUndo />
+                        Mark as Returned
+                      </button>
+                    )}
+
+                    {request.status === 'Returned' && (
+                      <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-[#267D75]">
+                        <FaCheckCircle />
+                        Item successfully returned.
+                      </p>
+                    )}
+
+                    {request.status === 'Rejected' && (
+                      <p className="mt-5 text-sm font-medium text-[#D94B3D]">
+                        This request was rejected.
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+          </div>
+        </section>
       </div>
 
       <Footer />
