@@ -4,6 +4,12 @@ import Header from '../Components/Header'
 import Footer from '../Components/Footer'
 import { getAllItemsApi } from '../services/apiService'
 import { Link } from 'react-router-dom'
+import {
+  FaUserGraduate,
+  FaMusic,
+  FaLeaf,
+  FaQuoteLeft
+} from 'react-icons/fa'
 
 function Home() {
 
@@ -83,11 +89,11 @@ function Home() {
           </div>
 
           <div className="animate-hero-enter-delay flex items-center justify-center">
-            <img
-              src="/borrowloop-animation.svg"
-              alt="Shopping and sharing illustration"
-              className="animate-hero-float h-auto w-full max-w-[500px]"
-            />
+           <img
+  src="/borrowloop-animation.svg"
+  alt="Shopping and sharing illustration"
+  className="animate-hero-float h-auto w-full max-w-[580px]"
+/>
           </div>
 
         </div>
@@ -119,24 +125,23 @@ function Home() {
               Explore all →
             </Link>
           </div>
+<div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+  {categories.map((category) => (
+    <Link
+      key={category.name}
+      to={`/browse?category=${encodeURIComponent(category.name)}`}
+      className={`group flex items-center gap-2 rounded-2xl ${category.color} p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:gap-4 sm:p-5`}
+    >
+      <span className="shrink-0 text-3xl transition-transform duration-300 group-hover:scale-110 sm:text-4xl">
+        {category.icon}
+      </span>
 
-          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {categories.map((category) => (
-              <Link
-                key={category.name}
-                to={`/browse?category=${encodeURIComponent(category.name)}`}
-                className={`group flex items-center gap-4 rounded-2xl ${category.color} p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md`}
-              >
-                <span className="text-4xl transition-transform duration-300 group-hover:scale-110">
-                  {category.icon}
-                </span>
-
-                <span className="font-bold text-[#26363A]">
-                  {category.name}
-                </span>
-              </Link>
-            ))}
-          </div>
+      <span className="min-w-0 break-words text-sm font-bold leading-tight text-[#26363A] sm:text-base">
+        {category.name}
+      </span>
+    </Link>
+  ))}
+</div>
 
         </div>
       </section>
@@ -267,6 +272,116 @@ function Home() {
         </div>
       </section>
 
+
+
+{/* Community Stories */}
+<section className="bg-[#F7FAF9] px-6 py-16 md:px-12 md:py-20">
+  <div className="mx-auto max-w-7xl">
+
+    {/* Heading */}
+    <div className="mb-12 text-center">
+      <p className="font-bold tracking-widest text-[#F85B4A]">
+        THE BORROWLOOP COMMUNITY
+      </p>
+
+      <h2 className="mt-3 text-3xl font-extrabold text-[#26363A] md:text-4xl">
+        Sharing Stories, <span className="text-[#F85B4A]">Building Connections.</span>
+      </h2>
+
+      <p className="mx-auto mt-4 max-w-2xl text-[#26363A]/70">
+        A little sharing can make a big difference. See how borrowing
+        and lending can make everyday life easier.
+      </p>
+
+    </div>
+
+    {/* Story Cards */}
+    <div className="grid gap-6 md:grid-cols-3">
+
+      {/* Story 1 */}
+      <div className="rounded-2xl border border-[#E5EEEC] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+        <div className="flex items-center gap-4">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#DDF2EF] text-[#26363A]">
+            <FaUserGraduate className="text-2xl" />
+          </div>
+
+          <div>
+            <h3 className="font-bold text-[#26363A]">Ananya Nair</h3>
+            <p className="text-sm text-gray-500">College Student</p>
+          </div>
+        </div>
+
+        <FaQuoteLeft className="mt-7 text-2xl text-[#8FD6D3]" />
+
+        <p className="mt-4 leading-7 text-[#26363A]/80">
+          "I needed a camera for a college project. Borrowing one
+          instead of buying it helped me save money."
+        </p>
+
+        <div className="mt-6 text-sm font-bold tracking-widest text-[#D6B92F]">
+          ★★★★★
+        </div>
+      </div>
+
+      {/* Story 2 */}
+      <div className="rounded-2xl border border-[#E5EEEC] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+        <div className="flex items-center gap-4">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F0F4C9] text-[#26363A]">
+            <FaMusic className="text-2xl" />
+          </div>
+
+          <div>
+            <h3 className="font-bold text-[#26363A]">Rahul Menon</h3>
+            <p className="text-sm text-gray-500">Music Enthusiast</p>
+          </div>
+        </div>
+
+        <FaQuoteLeft className="mt-7 text-2xl text-[#8FD6D3]" />
+
+        <p className="mt-4 leading-7 text-[#26363A]/80">
+          "I had a guitar sitting unused at home. Sharing it gives
+          someone else a chance to enjoy it."
+        </p>
+
+        <div className="mt-6 text-sm font-bold tracking-widest text-[#D6B92F]">
+          ★★★★★
+        </div>
+      </div>
+
+      {/* Story 3 */}
+      <div className="rounded-2xl border border-[#E5EEEC] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+        <div className="flex items-center gap-4">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FCE5DF] text-[#26363A]">
+            <FaLeaf className="text-2xl" />
+          </div>
+
+          <div>
+            <h3 className="font-bold text-[#26363A]">Meera Thomas</h3>
+            <p className="text-sm text-gray-500">Community Member</p>
+          </div>
+        </div>
+
+        <FaQuoteLeft className="mt-7 text-2xl text-[#8FD6D3]" />
+
+        <p className="mt-4 leading-7 text-[#26363A]/80">
+          "Why buy something I'll only use once? Borrowing makes
+          more sense and helps reduce waste."
+        </p>
+
+        <div className="mt-6 text-sm font-bold tracking-widest text-[#D6B92F]">
+          ★★★★★
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
       {/* Why BorrowLoop Section */}
       <section className="bg-[#CFE3F3] px-6 py-20 md:px-12">
         <div className="mx-auto max-w-7xl">
@@ -310,6 +425,40 @@ function Home() {
           </div>
         </div>
       </section>
+
+{/* Final Call to Action */}
+<section className="bg-[#26363A] px-6 py-14 md:px-12 md:py-16">
+  <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-8 text-center md:flex-row md:text-left">
+
+    <div>
+      <p className="mb-3 text-sm font-bold tracking-widest text-[#D6E85A]">
+        BE PART OF THE COMMUNITY
+      </p>
+
+      <h2 className="text-3xl font-extrabold leading-tight text-white md:text-4xl">
+        Have something useful?
+        <br />
+        <span className="text-[#D6E85A]">
+          Someone might need it.
+        </span>
+      </h2>
+
+      <p className="mt-4 max-w-xl leading-7 text-white/75">
+        Share what you own, borrow what you need, and make better
+        use of everyday things.
+      </p>
+    </div>
+
+    <Link
+      to="/upload"
+      className="shrink-0 rounded-full bg-[#F85B4A] px-8 py-4 font-bold text-white transition duration-300 hover:-translate-y-1 hover:bg-[#e94d3d]"
+    >
+      Upload an Item →
+    </Link>
+
+  </div>
+</section>
+
 
       <Footer />
     </>

@@ -35,14 +35,25 @@ function Browse() {
 
   // Search and category filtering
   const filteredItems = items.filter((item) =>
-    item.name.toLowerCase().includes(search.toLowerCase()) &&
-    (category === 'All' || item.category === category)
+    (item.name || '').toLowerCase().includes(search.toLowerCase()) &&
+    (
+      category.toLowerCase() === 'all' ||
+      item.category?.trim().toLowerCase() === category.trim().toLowerCase()
+    )
   )
 
+  // Get unique categories, ignoring uppercase/lowercase differences
   const categories = [
-  'All',
-  ...new Set(items.map(item => item.category).filter(Boolean))
-]
+    'All',
+    ...new Map(
+      items
+        .filter(item => item.category?.trim())
+        .map(item => [
+          item.category.trim().toLowerCase(),
+          item.category.trim()
+        ])
+    ).values()
+  ]
 
   const imageBackgrounds = [
     'bg-[#DDF2EF]',
@@ -57,18 +68,34 @@ function Browse() {
       <div className="min-h-screen bg-white">
 
         {/* Hero Section */}
-        <section className="bg-[#FDF2EE] px-6 py-16 text-center md:py-20">
-          <p className="font-bold tracking-widest text-[#F85B4A]">
-            EXPLORE & BORROW
-          </p>
+        <section className="bg-[#FDF2EE] px-6 py-16 md:px-12 md:py-10">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-6">
 
-          <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#26363A] md:text-5xl">
-            Browse <span className="text-[#F85B4A]">Items</span>
-          </h1>
+            {/* Left - Text */}
+            <div className="w-full text-center md:w-1/2 md:text-left">
+              <p className="font-bold tracking-widest text-[#F85B4A]">
+                EXPLORE & BORROW
+              </p>
 
-          <p className="mt-4 text-base text-[#26363A]/75 md:text-lg">
-            Find something useful shared by your community.
-          </p>
+              <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#26363A] md:text-5xl">
+                Browse <span className="text-[#F85B4A]">Items</span>
+              </h1>
+
+              <p className="mt-4 text-base text-[#26363A]/75 md:text-lg">
+                Find something useful shared by your community.
+              </p>
+            </div>
+
+            {/* Right - Animation */}
+            <div className="hidden w-1/2 justify-end md:flex">
+              <img
+                src="/browse-animation.svg"
+                alt="People exchanging and sharing items"
+                className="h-[220px] w-full max-w-[420px] object-contain"
+              />
+            </div>
+
+          </div>
         </section>
 
         {/* Search and Filters */}
@@ -88,13 +115,13 @@ function Browse() {
           </div>
 
           {/* Category Filters */}
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <div className="mt-7 flex gap-3 overflow-x-auto pb-3 md:flex-wrap md:justify-center">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setCategory(cat)}
-                className={`rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-200 ${
-                  category === cat
+                className={`shrink-0 rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-200 ${
+                  category.toLowerCase() === cat.toLowerCase()
                     ? 'bg-[#D6E85A] text-[#26363A]'
                     : 'border border-gray-200 bg-white text-[#26363A] hover:border-[#8FD6D3] hover:bg-[#F0FAF9]'
                 }`}
@@ -153,9 +180,11 @@ function Browse() {
                   >
 
                     {/* Item Icon Area */}
-                    <div className={`relative flex h-52 items-center justify-center text-7xl ${
-                      imageBackgrounds[index % 3]
-                    }`}>
+                    <div
+                      className={`relative flex h-52 items-center justify-center text-7xl ${
+                        imageBackgrounds[index % 3]
+                      }`}
+                    >
                       <span className="transition-transform duration-300 group-hover:scale-110">
                         {item.icon || '📦'}
                       </span>
@@ -179,7 +208,7 @@ function Browse() {
                     {/* Item Details */}
                     <div className="p-5">
                       <p className="text-sm font-semibold text-[#55BDB7]">
-                        {item.category}
+                        {item.category || 'Uncategorized'}
                       </p>
 
                       <h3 className="mt-2 text-xl font-bold text-[#26363A]">
@@ -187,7 +216,10 @@ function Browse() {
                       </h3>
 
                       <p className="mt-2 text-sm text-gray-500">
-                        Shared by <span className="font-semibold text-[#26363A]">{item.owner}</span>
+                        Shared by{' '}
+                        <span className="font-semibold text-[#26363A]">
+                          {item.owner}
+                        </span>
                       </p>
 
                       <button

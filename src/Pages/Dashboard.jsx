@@ -160,37 +160,7 @@ function Dashboard() {
 
       <main className="mx-auto max-w-7xl px-5 py-10 md:px-10 md:py-14">
 
-        {/* Welcome Section */}
-        <section className="relative overflow-hidden rounded-3xl bg-[#FDF2EE] px-7 py-10 md:px-12 md:py-14">
-          <div className="relative z-10 max-w-2xl">
-            <p className="mb-3 text-sm font-extrabold uppercase tracking-widest text-[#F85B4A]">
-              YOUR BORROWLOOP DASHBOARD
-            </p>
-
-            <h1 className="text-3xl font-extrabold leading-tight md:text-5xl">
-              Welcome back,
-              <br />
-              <span className="text-[#F85B4A]">
-                {user?.name}!
-              </span>
-            </h1>
-
-            <p className="mt-4 max-w-lg leading-7 text-[#26363A]/70">
-              Here's what's happening in your BorrowLoop community. Keep sharing, borrowing and making a difference.
-            </p>
-
-            <Link
-              to="/browse"
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#26363A] px-6 py-3 font-bold text-white transition hover:bg-[#3b5156]"
-            >
-              Explore Items
-              <FaArrowRight />
-            </Link>
-          </div>
-
-          <div className="pointer-events-none absolute -bottom-16 -right-10 hidden h-64 w-64 rounded-full border-[35px] border-[#F85B4A]/10 md:block" />
-          <div className="pointer-events-none absolute right-28 top-10 hidden h-20 w-20 rounded-full bg-[#D6E85A]/40 md:block" />
-        </section>
+     
 
         {/* Quick Actions */}
         <section className="mt-14">

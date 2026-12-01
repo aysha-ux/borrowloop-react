@@ -4,8 +4,7 @@ import { Link } from 'react-router-dom'
 
 function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-gray-100 bg-white px-6 pt-14 md:px-12">
-
+<footer className="relative overflow-hidden border-t border-[#E5EEEC] bg-[#F7FAF9] px-6 pt-14 md:px-12">
       <div className="mx-auto grid max-w-7xl gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
 
         {/* Brand */}

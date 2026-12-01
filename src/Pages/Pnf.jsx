@@ -1,19 +1,22 @@
 
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { FaArrowLeft, FaCompass } from 'react-icons/fa'
+import { FaArrowLeft } from 'react-icons/fa'
 
 function Pnf() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#FDF2EE] px-5 text-center">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#FFFFFF] px-5 text-center">
 
-      <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-[#DDF2EF] text-3xl text-[#26363A]">
-        <FaCompass />
-      </div>
+     
 
-      <h1 className="text-8xl font-extrabold tracking-tight text-[#F85B4A] md:text-9xl">
-        404
-      </h1>
+     
+ <div className="animate-hero-enter-delay flex items-center justify-center">
+           <img
+  src="/pnf.svg"
+  alt="Shopping and sharing illustration"
+  className="animate-hero-float h-auto w-full max-w-[580px]"
+/>
+          </div>
 
       <h2 className="mt-4 text-3xl font-extrabold text-[#26363A] md:text-4xl">
         Looks like you're lost!
@@ -26,7 +29,7 @@ function Pnf() {
 
       <Link
         to="/"
-        className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#26363A] px-7 py-3.5 font-semibold text-white transition hover:bg-[#F85B4A]"
+        className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#26363A] px-7 py-3.5 font-semibold text-white transition hover:bg-[#E9F7B8] hover:text-black border border-black"
       >
         <FaArrowLeft />
         Back to Home
@@ -42,3 +45,4 @@ function Pnf() {
 }
 
 export default Pnf
+

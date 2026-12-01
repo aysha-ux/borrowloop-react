@@ -94,20 +94,38 @@ setCustomCategory('')
 
       <div className="min-h-screen bg-white">
 
-        {/* Hero Section */}
-        <section className="bg-[#FDF2EE] px-6 py-14 text-center md:py-16">
-          <p className="font-bold tracking-widest text-[#F85B4A]">
-            GIVE YOUR ITEMS A SECOND LIFE
-          </p>
+        
+{/* Hero Section */}
+<section className="bg-[#FDF2EE] px-6 py-8 md:px-12 md:py-6">
+  <div className="mx-auto flex max-w-7xl items-center justify-between gap-6">
 
-          <h1 className="mt-3 text-4xl font-extrabold text-[#26363A] md:text-5xl">
-            Share What You <span className="text-[#F85B4A]">Own.</span>
-          </h1>
+    {/* Left - Text */}
+    <div className="w-full text-center md:w-1/2 md:text-left mx-20">
+      <p className="font-bold tracking-widest text-[#F85B4A]">
+        GIVE YOUR ITEMS A SECOND LIFE
+      </p>
 
-          <p className="mt-4 text-[#26363A]/75">
-            Upload an item and let someone in your community borrow it.
-          </p>
-        </section>
+      <h1 className="mt-3 text-4xl font-extrabold text-[#26363A] md:text-5xl">
+        Share What You <span className="text-[#F85B4A]">Own.</span>
+      </h1>
+
+      <p className="mt-4 text-[#26363A]/75">
+        Upload an item and let someone in your community borrow it.
+      </p>
+    </div>
+
+    {/* Right - Animation */}
+    <div className="hidden w-1/2 justify-end md:flex mx-20">
+      <img
+        src="/Share.svg"
+        alt="Sharing items with the community"
+        className="h-[220px] w-full max-w-[420px] object-contain"
+      />
+    </div>
+
+  </div>
+</section>
+
 
         {/* Upload Form */}
         <section className="px-6 py-12 md:py-16">

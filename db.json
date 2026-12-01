@@ -74,7 +74,7 @@
       "owner": "rahul",
       "icon": "🔨",
       "description": "new",
-      "availability": "Available",
+      "availability": "Not Available",
       "ownerEmail": "rahul@gmail.com",
       "id": 9
     },
@@ -159,14 +159,14 @@
       "id": 17
     },
     {
-      "name": "basketball",
-      "category": "sports",
+      "name": "play station",
+      "category": "Gaming",
       "owner": "soja",
-      "icon": "🏀",
-      "description": "perfect condition",
+      "icon": "🎮",
+      "description": "new ",
       "availability": "Available",
       "ownerEmail": "soja@gmail.com",
-      "id": 18
+      "id": 19
     }
   ],
   "users": [
@@ -455,8 +455,75 @@
       "owner": "Rahul",
       "borrowerName": "Rahul",
       "borrowerEmail": "rahul@gmail.com",
-      "status": "Pending",
+      "status": "Returned",
       "id": 23
+    },
+    {
+      "itemId": 5,
+      "itemName": "Drill Machine",
+      "owner": "Neha",
+      "borrowerName": "soja",
+      "borrowerEmail": "soja@gmail.com",
+      "status": "Pending",
+      "id": 24
+    },
+    {
+      "itemId": 2,
+      "itemName": "Acoustic Guitar",
+      "owner": "Rahul",
+      "borrowerName": "soja",
+      "borrowerEmail": "soja@gmail.com",
+      "status": "Returned",
+      "id": 25
+    },
+    {
+      "itemId": 1,
+      "itemName": "Canon Cam",
+      "owner": "Ananya",
+      "borrowerName": "soja",
+      "borrowerEmail": "soja@gmail.com",
+      "status": "Pending",
+      "id": 26
+    },
+    {
+      "itemId": 9,
+      "itemName": "hammer",
+      "owner": "rahul",
+      "ownerEmail": "rahul@gmail.com",
+      "borrowerName": "soja",
+      "borrowerEmail": "soja@gmail.com",
+      "status": "Approved",
+      "id": 27
+    },
+    {
+      "itemId": 19,
+      "itemName": "play station",
+      "owner": "soja",
+      "ownerEmail": "soja@gmail.com",
+      "borrowerName": "Rahul",
+      "borrowerEmail": "rahul@gmail.com",
+      "status": "Returned",
+      "id": 28
+    },
+    {
+      "itemId": 15,
+      "itemName": "Wireless Mouse",
+      "owner": "Rahul",
+      "ownerEmail": "rahul@gmail.com",
+      "borrowerName": "soja",
+      "borrowerEmail": "soja@gmail.com",
+      "status": "Pending",
+      "id": 29
+    },
+    {
+      "itemId": 19,
+      "itemName": "play station",
+      "owner": "soja",
+      "ownerEmail": "soja@gmail.com",
+      "borrowerName": "Rahul",
+      "borrowerEmail": "rahul@gmail.com",
+      "status": "Returned",
+      "id": 30
     }
   ],
   "activities": [
@@ -818,6 +885,387 @@
       "message": "You uploaded basketball",
       "createdAt": "2026-12-01T07:45:39.205Z",
       "id": 31
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Drill Machine",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 24,
+      "createdAt": "2026-12-01T12:02:59.844Z",
+      "userEmail": "soja@gmail.com",
+      "message": "You requested to borrow Drill Machine",
+      "id": 32
+    },
+    {
+      "userEmail": "soja@gmail.com",
+      "actorName": "soja",
+      "action": "UPLOAD",
+      "itemName": "shampoo",
+      "message": "You uploaded shampoo",
+      "createdAt": "2026-12-01T13:03:18.475Z",
+      "id": 33
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Acoustic Guitar",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 25,
+      "createdAt": "2026-12-01T13:03:31.712Z",
+      "userEmail": "soja@gmail.com",
+      "message": "You requested to borrow Acoustic Guitar",
+      "id": 34
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "Acoustic Guitar",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 25,
+      "createdAt": "2026-12-01T13:04:14.721Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You approved soja's request for Acoustic Guitar",
+      "id": 35
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "Acoustic Guitar",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 25,
+      "createdAt": "2026-12-01T13:04:14.721Z",
+      "userEmail": "soja@gmail.com",
+      "message": "Your request for Acoustic Guitar was approved by Rahul",
+      "id": 36
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "Acoustic Guitar",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 23,
+      "createdAt": "2026-12-01T13:04:23.701Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You approved Rahul's request for Acoustic Guitar",
+      "id": 37
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "Acoustic Guitar",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 23,
+      "createdAt": "2026-12-01T13:04:23.701Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "Your request for Acoustic Guitar was approved by Rahul",
+      "id": 38
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "shampoo",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 26,
+      "createdAt": "2026-12-01T13:04:41.286Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You requested to borrow shampoo",
+      "id": 39
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "shampoo",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 26,
+      "createdAt": "2026-12-01T13:04:41.286Z",
+      "userEmail": "soja@gmail.com",
+      "message": "Rahul requested to borrow shampoo",
+      "id": 40
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "shampoo",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 26,
+      "createdAt": "2026-12-01T13:06:20.220Z",
+      "userEmail": "soja@gmail.com",
+      "message": "You approved Rahul's request for shampoo",
+      "id": 41
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "shampoo",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 26,
+      "createdAt": "2026-12-01T13:06:20.220Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "Your request for shampoo was approved by soja",
+      "id": 42
+    },
+    {
+      "userEmail": "soja@gmail.com",
+      "actorName": "soja",
+      "action": "UPLOAD",
+      "itemName": "play station",
+      "message": "You uploaded play station",
+      "createdAt": "2026-12-01T13:14:03.303Z",
+      "id": 43
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "shampoo",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 26,
+      "createdAt": "2026-12-01T13:41:46.348Z",
+      "userEmail": "soja@gmail.com",
+      "message": "You marked shampoo as returned",
+      "id": 44
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "shampoo",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 26,
+      "createdAt": "2026-12-01T13:41:46.348Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "shampoo has been marked as returned",
+      "id": 45
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Canon Cam",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 26,
+      "createdAt": "2026-12-01T13:43:21.387Z",
+      "userEmail": "soja@gmail.com",
+      "message": "You requested to borrow Canon Cam",
+      "id": 46
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "hammer",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 27,
+      "createdAt": "2026-12-01T14:04:18.990Z",
+      "userEmail": "soja@gmail.com",
+      "message": "You requested to borrow hammer",
+      "id": 47
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "hammer",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 27,
+      "createdAt": "2026-12-01T14:04:18.990Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "soja requested to borrow hammer",
+      "id": 48
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "hammer",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 27,
+      "createdAt": "2026-12-01T14:09:03.021Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You approved soja's request for hammer",
+      "id": 49
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "hammer",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 27,
+      "createdAt": "2026-12-01T14:09:03.021Z",
+      "userEmail": "soja@gmail.com",
+      "message": "Your request for hammer was approved by Rahul",
+      "id": 50
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "play station",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 28,
+      "createdAt": "2026-12-01T14:11:52.820Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You requested to borrow play station",
+      "id": 51
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "play station",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 28,
+      "createdAt": "2026-12-01T14:11:52.820Z",
+      "userEmail": "soja@gmail.com",
+      "message": "Rahul requested to borrow play station",
+      "id": 52
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "play station",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 28,
+      "createdAt": "2026-12-01T14:12:15.454Z",
+      "userEmail": "soja@gmail.com",
+      "message": "You approved Rahul's request for play station",
+      "id": 53
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "play station",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 28,
+      "createdAt": "2026-12-01T14:12:15.454Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "Your request for play station was approved by soja",
+      "id": 54
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "play station",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 28,
+      "createdAt": "2026-12-01T14:23:26.803Z",
+      "userEmail": "soja@gmail.com",
+      "message": "You marked play station as returned",
+      "id": 55
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "play station",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 28,
+      "createdAt": "2026-12-01T14:23:26.803Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "play station has been marked as returned",
+      "id": 56
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Wireless Mouse",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 29,
+      "createdAt": "2026-12-01T14:23:46.285Z",
+      "userEmail": "soja@gmail.com",
+      "message": "You requested to borrow Wireless Mouse",
+      "id": 57
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "Wireless Mouse",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 29,
+      "createdAt": "2026-12-01T14:23:46.285Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "soja requested to borrow Wireless Mouse",
+      "id": 58
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "Acoustic Guitar",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 23,
+      "createdAt": "2026-12-01T14:24:23.158Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You marked Acoustic Guitar as returned",
+      "id": 59
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "Acoustic Guitar",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 23,
+      "createdAt": "2026-12-01T14:24:23.158Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "Acoustic Guitar has been marked as returned",
+      "id": 60
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "play station",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 30,
+      "createdAt": "2026-12-01T14:43:02.393Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "You requested to borrow play station",
+      "id": 61
+    },
+    {
+      "action": "REQUEST",
+      "itemName": "play station",
+      "actorName": "Rahul",
+      "actorEmail": "rahul@gmail.com",
+      "requestId": 30,
+      "createdAt": "2026-12-01T14:43:02.393Z",
+      "userEmail": "soja@gmail.com",
+      "message": "Rahul requested to borrow play station",
+      "id": 62
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "play station",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 30,
+      "createdAt": "2026-12-01T14:43:23.019Z",
+      "userEmail": "soja@gmail.com",
+      "message": "You approved Rahul's request for play station",
+      "id": 63
+    },
+    {
+      "action": "APPROVED",
+      "itemName": "play station",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 30,
+      "createdAt": "2026-12-01T14:43:23.019Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "Your request for play station was approved by soja",
+      "id": 64
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "play station",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 30,
+      "createdAt": "2026-12-01T14:43:26.774Z",
+      "userEmail": "soja@gmail.com",
+      "message": "You marked play station as returned",
+      "id": 65
+    },
+    {
+      "action": "RETURNED",
+      "itemName": "play station",
+      "actorName": "soja",
+      "actorEmail": "soja@gmail.com",
+      "requestId": 30,
+      "createdAt": "2026-12-01T14:43:26.774Z",
+      "userEmail": "rahul@gmail.com",
+      "message": "play station has been marked as returned",
+      "id": 66
     }
   ]
 }
